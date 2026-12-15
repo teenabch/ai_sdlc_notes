@@ -17,7 +17,7 @@ Each deal has a company name, contact, dollar value, and a stage. Show the deals
 let me move them between columns, and start with five example deals.
 ```
 
-**Staged gates (W1 D1).** Send in order, reviewing the output between each:
+**Staged gates (W1 D1).** Send in order, reviewing the output between each. Why each works: [doc_pattern/](../doc_pattern/README.md).
 ```text
 This is my intent:
 <intent paragraph>

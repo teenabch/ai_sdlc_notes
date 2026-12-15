@@ -14,7 +14,7 @@ Two parts: **workflow patterns** (how one engineer drives an agent) and **team p
 3. **Plan:** the agent writes a plan with **success criteria**. The human reviews, corrects and approves it.
 4. **Build:** the agent builds against the approved plan.
 
-Each gate is an explicit "don't start the next step yet" instruction.
+Each gate is an explicit "don't start the next step yet" instruction. How to write and review each document: [doc_pattern/](doc_pattern/README.md).
 
 **When to use:** Any build beyond a throwaway. It's the smallest form of an AI SDLC, and works in a chat window with no tooling.
 

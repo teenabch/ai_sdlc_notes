@@ -65,6 +65,11 @@ ai_sdlc/
 ├── sdlc.md                  # How each vendor frames the AI SDLC, compared
 ├── framework.md             # Every tool and service the course covers
 ├── design_pattern.md        # Workflow and team patterns for coding agents
+├── doc_pattern/             # How to write each document that steers an agent
+│   ├── README.md            # The chain, cross-chain rules, index, card format
+│   ├── intent_pattern.md
+│   ├── spec_pattern.md
+│   └── plan_pattern.md      # More files as the course adds document types
 ├── metrics.md               # Every metric used to judge coding agents, the SDLC and its output
 ├── project.md               # Accountable: current architecture, decisions, gaps
 ├── business_solution.md     # The domain's business needs → the implementation that meets each
@@ -85,6 +90,21 @@ ai_sdlc/
 
 Cite days as `W2 D3`.
 
+### Where new material goes
+Each subject has one home. Other files link to it rather than repeating it.
+
+| When the course teaches… | Home | Example |
+|---|---|---|
+| A way to write or review an intent, spec, plan or other steering document | `doc_pattern/<type>_pattern.md` | A spec template, a plan review checklist |
+| A rule that spans the document chain | `doc_pattern/README.md` | "The agent stops at every gate for human approval" |
+| A vendor's AI SDLC | `sdlc.md` | Anthropic AI-Native SDLC, AWS AI-DLC v2 |
+| A tool or service | `framework.md` | Claude Code, hooks, MCP |
+| A workflow or team way of working | `design_pattern.md` | Staged gating, subagents, shared team rules |
+| A copy-paste command or prompt | `WeekX/tools_and_commands.md` | Gate prompts, CLI commands |
+| Something applied to the user's product | `project.md` / `business_solution.md` | The Accountable intent and specs |
+
+A topic that spans several homes is split between them. For example, spec-driven development: the method goes in `design_pattern.md`, how to write its specs goes in `spec_pattern.md`, and a vendor's version goes in `sdlc.md`.
+
 ### File Purposes
 - **DayX_raw.md** — Pasted by the user and left as-is. **Never edit.**
 - **DayX_summary.md** — The full detail for a day. Format in rule 2.
@@ -94,6 +114,7 @@ Cite days as `W2 D3`.
 - **sdlc.md** — Every published AI SDLC framework the course covers. It opens with an at-a-glance table (`| Publisher | Name | Stages | Artifact per stage | Vendor tilt | First seen |`). Each framework gets the same card: **Stages**, **Documents and gates**, **Human role**, **Tooling it assumes**, **Vendor pitch to discount**, **Source**. It ends with **Where they agree**, **Where they differ**, and a mapping to the five adoption levels. Record each framework as its publisher presents it, and keep the instructor's critique separate.
 - **framework.md** — For each tool or service: what it is, what it's for, key commands and config, gotchas. Keep an at-a-glance table at the top.
 - **design_pattern.md** — Two parts. **Workflow patterns**: intent → spec → plan → build, spec-driven development, harness design, context and rules files, subagents, agent teams, hooks as guardrails, test-first with agents. **Team patterns**: shared standards, review strategy, governance across teams, agents as teammates, human approval gates. For each: its shape, when to use it, a course example, trade-offs. Include a "Choosing a Pattern" guide.
+- **doc_pattern/** — How to write and review each document in the chain (intent, spec, plan, and any document type the course adds later). One file per document, `<type>_pattern.md`, each using the card in `doc_pattern/README.md`: **Purpose**, **Must contain**, **Good example**, **Review checklist**, **Anti-patterns**, **Prompt to generate it**, **Source**, **From my own use**. Rules that span the chain go in the README. Record only what the course teaches, cited by day. Write "Not yet covered" rather than filling gaps from general knowledge. The **From my own use** sections are the user's and stay separate from course content. When the course adds a document type, create its file and add a row to the README index.
 - **metrics.md** — Every metric the course uses to judge coding agents, the SDLC or the software they produce, grouped by family: delivery flow (PR volume, review time), quality (defects, AI slop, test and eval results), cost and usage (tokens, spend caps), market signals. Opens with an at-a-glance table (`| Metric | Answers | Blind spot | First seen |`) and the ground rules that apply to all metrics. Each metric gets the same card: **Measures**, **Formula**, **Worked example** (one small example with course numbers), **Blind spot**, **Code or source**. Ends with a "Choosing a Metric" guide. Merge new content into the existing card for that metric rather than adding a per-day section.
 - **project.md** — See *The Project*.
 - **business_solution.md** — Each business need of the user's Accountable domain: why the business cares, the implementation that meets it, the evidence so far and its status. Ends with a reverse index from implementation to needs. Not gated; it records needs and course implementations, not the instructor's judgment.
@@ -152,7 +173,7 @@ Cite days as `W2 D3`.
 
 3. After each summary, update **tools_and_commands.md**. Consolidate rather than repeating daily notes.
 
-4. Update **framework.md** when a day covers a tool or service, **design_pattern.md** when it shows a reusable pattern, and **sdlc.md** when it covers an AI SDLC framework. **metrics.md is ask-first.** When a day introduces a metric, changes how one is computed or recorded, or produces results that show a metric's strength or blind spot, don't write it. List what you found in chat under a `## Metrics` heading: the metric, new or an edit to an existing card, and a one-line note on what it adds. Ask "This lecture contained metrics. Here are some I found. Do you want to include any of these in metrics.md?" and write only the ones approved.
+4. Update **framework.md** when a day covers a tool or service, **design_pattern.md** when it shows a reusable pattern, **sdlc.md** when it covers an AI SDLC framework, and **doc_pattern/** when it teaches how to write or review a steering document. **metrics.md is ask-first.** When a day introduces a metric, changes how one is computed or recorded, or produces results that show a metric's strength or blind spot, don't write it. List what you found in chat under a `## Metrics` heading: the metric, new or an edit to an existing card, and a one-line note on what it adds. Ask "This lecture contained metrics. Here are some I found. Do you want to include any of these in metrics.md?" and write only the ones approved.
 
 5. Update **project.md** when a day changes the product's architecture, decisions or gaps. Replace what is out of date. Update **business_solution.md** when a day adds a business need, or builds or measures an implementation that meets one.
 

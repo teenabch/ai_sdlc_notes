@@ -29,7 +29,7 @@ The course uses Anthropic's framework as its main reference (a full day in W1 D3
 | Deploy | Agents deploy within controls built on hooks |
 | Maintain | Agents monitor production. Output feeds back into Plan |
 
-**Documents and gates:** Each stage can leave a document in the repo (intent, spec/design, plan). Human review of each document is the gate. W1 D3 covers this in detail.
+**Documents and gates:** Each stage can leave a document in the repo: intent in Plan, requirements and design in Design, the plan in Build. Human review of each document is the gate. W1 D3 covers this in detail. How to write each one: [intent](doc_pattern/intent_pattern.md) · [spec](doc_pattern/spec_pattern.md) · [plan](doc_pattern/plan_pattern.md).
 
 **Human role:** Humans remain accountable for every decision that requires judgment.
 
