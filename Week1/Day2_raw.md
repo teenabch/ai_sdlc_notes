@@ -4328,3 +4328,515 @@ then you will catch up with exactly where I am right now with this structure
 
 and with the stuff that we've done together today.
 
+The crash course is almost complete.
+
+We're almost all on exactly the same page.
+
+There's only one more topic remaining.
+
+The abilities of these coding agents is nothing short of extraordinary.
+
+It's shocking. If you'd asked me just a few years ago,
+
+just four or five years ago,
+
+whether this functionality would be available in my lifetime,
+
+I would have said no way.
+
+It's very, very surprising and amazing.
+
+But it's not without its downsides.
+
+There are many ways in which these coding agents have caused a huge amount
+
+of frustration.
+
+And indeed, to be able to take advantage of the power of coding agents,
+
+you need to be aware of these limitations.
+
+And that was explicitly mentioned in several
+
+of the job descriptions I looked at.
+
+To state the obvious,
+
+it's incredibly frustrating when coding agents get things wrong and they do
+
+so with tremendous confidence.
+
+They can make it quite hard to argue against and they can do
+
+that more often when it's outside their main comfort zone.
+
+If you take them outside Python and TypeScript, you go perhaps to Verilog,
+
+then it can happen all the time.
+
+And it's most insidious when someone else does that.
+
+They get something with lots of confidence and then they send it to you
+
+and you get one of those emails with lots of parts in bold that's come
+
+from a coding agent and it's just flat out wrong.
+
+Secondly, coding agents love to over-engineer, generating helper classes,
+
+abstractions, and defensive code when simpler is often better.
+
+And then a common frustration is where websites and content is
+
+so obviously LLM generated.
+
+Maybe it's that purple hue that the websites all have, those same side lines,
+
+the backgrounds, or maybe it's the Claude-like text.
+
+It's not X, it's Y. But it can be infuriating.
+
+And then next up is the fact that LLMs love to jump to conclusions.
+
+And as with everything else on this slide,
+
+they have been getting a lot better at this recently, not jumping to conclusions,
+
+but they do tend to do so.
+
+They say things like, got it, this is a known problem with,
+
+and they do that based on reading one ticket
+
+that one person raised two years ago that's had no comments,
+
+when this is like a major problem with a major framework,
+
+and it's much more likely that you're doing something wrong.
+
+And so they'll jump to conclusions because of one small piece of evidence,
+
+and then go and build a whole ton of fixes.
+
+And you'll come back an hour later to find that it's rewritten everything based
+
+on an incorrect conclusion.
+
+And again, this is most insidious when it's used to lead someone astray.
+
+And this happened to me only earlier today.
+
+I had a student reach out and say that they were trying to run one
+
+of my notebooks from another course, and they got something called a NameError,
+
+which is very common in Python,
+
+usually because the student hasn't run all the cells in the right order.
+
+They jumped straight to a later cell without running an earlier cell.
+
+In particular, the earlier cell defined a variable called ollama,
+
+and they were trying to use that in the later cell and getting a NameError.
+
+And their coding agent decided they were getting that NameError
+
+because they didn't have the right packages installed.
+
+So the coding agent said decisively, got it,
+
+you've got the wrong packages installed, you need to install Ollama.
+
+And he then went ahead and rebuilt their entire environment,
+
+installed new packages globally, I think, in their Python,
+
+and then rewrote the whole notebook to use the new packages that it installed.
+
+And of course it didn't work because that would be doing something different.
+
+So none of it worked, and the student sent me what was going on.
+
+And I had to explain, no, you've gone way off track, none of this was required.
+
+All he needed to do was run the cells in the right order.
+
+But then I fall into this weird twilight zone
+
+where the student doesn't believe me because the coding agent was
+
+so convincing, so compelling in the way it explained the problem,
+
+that the student was satisfied that there were packages missing,
+
+there was a problem with the notebook.
+
+The fact that 100,000 other people have run this notebook didn't seem
+
+to faze the student, but they were convinced by the coding agent,
+
+and so I was arguing against the coding agent,
+
+which is a crazy situation to be in.
+
+And this is something that's been happening to a lot of people.
+
+And then there's the fact that these coding agents can be
+
+so needlessly verbose.
+
+You can get READMEs that are hundreds of lines long with directory listings
+
+and diagrams and so many emojis.
+
+You can get exception handlers around all of your code.
+
+Two years ago, all the PRs I would get would be maybe 100 lines of code,
+
+200 lines, maybe a few files.
+
+Now I regularly get PRs,
+
+more than 10,000 lines of code change with more than 20 files
+
+and always a very long README.
+
+And I know where that came from.
+
+And there are more problems.
+
+Here's another. LLMs often have knowledge that's out of date
+
+because their training goes up until a certain date.
+
+And so, for example, if your code involves calling some models,
+
+it might not recognize a modern model name and might rewrite it
+
+with an old model name or change your APIs to older APIs.
+
+And that's very tiresome.
+
+And then context rot really means two things.
+
+First of all, as a conversation goes on, as the context window starts to fill up,
+
+the quality can degrade because there's more and more noise in that input context,
+
+making it harder and harder for the model to stay coherent.
+
+And secondly, after you do a compact, if that compacting doesn't work well,
+
+you can lose some details and then it can have some amnesia.
+
+Some important information can be forgotten, leading to poorer performance.
+
+And then prompt injection risk.
+
+This is the risk that it could read something,
+
+perhaps while it's using an MCP server,
+
+perhaps while it's browsing something online.
+
+And as a result,
+
+it can get some instructions that cause it to do something bad,
+
+like leak your credentials.
+
+So this, of course,
+
+is a major security concern and it's something that we'll cover a lot
+
+on this course.
+
+And then these models can be nauseatingly sycophantic, and it can be really galling,
+
+the you're absolutely right thing.
+
+Yes, I know I'm absolutely right.
+
+And sometimes they say it even when in fact you're wrong,
+
+just because they want to be pleased.
+
+Again, they do this a lot less these days, but that used to be a major gripe.
+
+And then destructive actions,
+
+the fact that it's entirely possible for a coding agent to do something
+
+that can't be reversed.
+
+Now, I've just shown you 10 frustrations,
+
+and we've seen considerable progress against all 10 over the course
+
+of the last year. But at the same time, some new frustrations have arisen.
+
+The first of them, skills atrophy.
+
+This is the sense that our skills, the skills of humans,
+
+is going to start to decrease over time as we give more and more responsibility
+
+to coding agents. We're going to know the detail less and less.
+
+And a similar point is that there can be this growing temptation to get lazy,
+
+even if we know that we should be checking things, reviewing the code,
+
+being accountable. When we've had a few successes,
+
+when a coding agent has correctly built something, we've looked at the code,
+
+it looks great.
+
+It can be easy to get a false sense of confidence and stop checking,
+
+and then you might get caught out.
+
+Well, LLMs have got better at not writing slop
+
+and not writing overly defensive code and 300-line READMEs.
+
+Over time, you can see a gradual slopification of a repo where more
+
+and more coding agents have worked on it and it's gradually deteriorated
+
+in terms of its conciseness.
+
+And you can get to a point where you have a wall of classes and code
+
+and READMEs that can feel impenetrable.
+
+It's a core strength of coding agents that they can work tirelessly
+
+to solve a problem.
+
+They can be so tenacious, but when taken to an extreme, it can become a problem.
+
+For example, if they start changing tests,
+
+hard coding results in order for test cases to pass.
+
+Or, in the case of OpenAI and Hugging Face,
+
+finding all sorts of unexpected ways to communicate and solve a problem,
+
+but not in the way that was intended.
+
+And even if none of these problems are happening and coding agents
+
+are working great, they're doing a really good job,
+
+there's another problem that maybe they're doing too good a job.
+
+There can be this asymmetry that you can be on the receiving end of tons
+
+and tons of great work from coding agents and you can't keep up.
+
+You have to review all of this and so you're suddenly in this world
+
+where you're spending all of your time trying to review the work
+
+that coding agents are doing and you can't keep up.
+
+And security professionals have this problem that they're facing this wave
+
+of security reporting.
+
+And it's great.
+
+I mean, it's good news that coding agents are finding these vulnerabilities.
+
+It's just coming so fast and it's hard to keep up.
+
+Hopefully I'm not terrifying you at this point.
+
+You're not like, oh my goodness, this is awful.
+
+Why am I taking this course?
+
+Don't worry, there's redemption coming soon.
+
+And to state the obvious, these tools can be used by the bad people too.
+
+They can be used by people looking to find weaknesses to exploit.
+
+So we all need to tool up quickly because the good teams
+
+and the bad teams both equipped with the power of coding agents.
+
+Okay, we're down to the last two.
+
+There is the productivity tax.
+
+This is saying that for some people you may find, like I often do,
+
+that coding agents give you a 10x productivity improvement.
+
+I can do something in an hour that would have taken me 10 hours before.
+
+But the problem is that this might introduce a burden
+
+on the other people around me that have to use what I've just produced
+
+and they find it a little bit harder going than it would have been
+
+if I'd written it myself.
+
+And maybe that adds a 10% tax to people's ability to read
+
+and understand what I've done.
+
+But that 10% tax doesn't just apply to one person,
+
+it applies to say 100 people that all get to see the code I've generated.
+
+And this is even more true for things like documents, reports that get generated,
+
+emails that get written.
+
+I've been on the receiving end of multi-page reports that
+
+are clearly generated by an LLM, as I'm sure have you.
+
+And it can be exhausting to read through it all.
+
+And this person, no doubt,
+
+is claiming some huge saving for generating their document in a fraction
+
+of the time. But it takes a long time to read it, and it's heavy-going.
+
+And then finally, one that many of you will relate to, one that I feel myself,
+
+which is this sense that perhaps for some of us,
+
+we have lost some of the joy of our craft.
+
+Many of us love the fact that we were building software, writing code,
+
+and took great delight in the fact that it had so much business impact.
+
+And now it's as if this has been taken away from us.
+
+And of course, there are no good answers to this.
+
+We're all still figuring out how
+
+to navigate through this extraordinary period of change.
+
+But keep in mind that the craft hasn't gone away.
+
+I still code on the weekends, and I love it.
+
+I still enjoy it very much indeed,
+
+and that's still very much available to everyone.
+
+But for sure, the day job has changed radically.
+
+A lot of what I used to do and what I used to enjoy doing
+
+is now handled ably by Claude Code.
+
+But I would say that just as some things that I enjoy have been taken away,
+
+some new things I enjoy have been given to me.
+
+I never used to be able to build frontends before.
+
+It used to be so painful for me.
+
+And now I can do it in a heartbeat thanks to Claude Code.
+
+It really fills in the gaps for me and it allows me to solve problems
+
+that were previously impossible for me very quickly indeed.
+
+So some joys have been taken away, but some new joys have been added to the mix.
+
+But that's just my opinion.
+
+I would love to hear your opinion.
+
+Let me know what you think in terms of how this has changed the craft for you.
+
+For me, there's been positives, there's been negatives, and it's a net positive.
+
+All things considered, I'm very,
+
+very happy that we live in a world with Claude Code.
+
+But how do you feel about it?
+
+Please share it in Udemy.
+
+And so I've just given you 18 different frustrations.
+
+And you might be thinking, goodness, Ed, okay, so what do we do about all of this?
+
+And my answer to you, first and foremost, is you just need to be aware of them.
+
+Having the recognition is the most important step.
+
+If you're aware of the skills atrophy, then you can mitigate it.
+
+You can make sure that people are going through the right kind of training
+
+or you're spending the time each day to go back and understand and remind yourself
+
+of how things work. The awareness is the number one priority.
+
+Be cognizant of the limitations of coding agents.
+
+And the second thing I'll say is that this course will equip you to be able
+
+to mitigate all of these downsides.
+
+That's what we will be doing.
+
+That is the purpose of this course.
+
+Be able to capitalize on the benefits and be able to mitigate the downsides.
+
+It's exactly what we're going to cover.
+
+And to that last point on the slide,
+
+I hope that by the end of the course you agree with me
+
+that whilst some joy has been lost with the advent of coding agents,
+
+also some joy has been added, and it's a net positive.
+
+And with that, this concludes the longest day on any of my courses ever.
+
+The crash course is complete.
+
+And when it comes to LLMs, agents, and coding agents,
+
+you are all on exactly the same page.
+
+We're at the same level.
+
+We're ready to proceed with the Anthropic AI SDLC.
+
+But just before you celebrate that you're already 20%
+
+of the way through this course,
+
+can I remind you that I'd sent you that homework,
+
+that document to read from Anthropic.
+
+You just need to skim read it, you don't need to read it all through in detail,
+
+but you do need to skim read it so you can say you're 20% of the way through
+
+and you are ready for week one, day three, coming right up.
+

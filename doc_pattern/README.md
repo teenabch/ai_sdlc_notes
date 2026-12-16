@@ -9,8 +9,12 @@ How to write the documents that steer a coding agent: what each must contain, ho
 | [intent_pattern.md](intent_pattern.md) | Intent | **Why** build this, and roughly what? | Plan | W1 D1 |
 | [spec_pattern.md](spec_pattern.md) | Spec | **What** exactly will be built? | Design | W1 D1 |
 | [plan_pattern.md](plan_pattern.md) | Plan | **How** will it be built, and when is it done? | Build (first step) | W1 D1 |
+| [agents_md_pattern.md](agents_md_pattern.md) | AGENTS.md / CLAUDE.md | What does the agent **always** need, and where is the rest? | Standing context (all stages) | W1 D2 |
+| [skill_pattern.md](skill_pattern.md) | Skill (SKILL.md) | **When** should the agent load this know-how? | Standing context (all stages) | W1 D2 |
 
-Add a file when the course introduces a new document type (e.g. design docs, tests and evals, agent rules files) and add a row here.
+Add a file when the course introduces a new document type (e.g. design docs, tests and evals) and add a row here.
+
+The first three are **chain documents**: each is gated. AGENTS.md and skills are **standing context**: always available to every step, loaded fully or on demand, and not gated.
 
 ## The chain
 

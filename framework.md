@@ -6,10 +6,21 @@
 |---|---|---|---|
 | **claude.ai** | Anthropic's chat app (free and paid plans) | Fast prototypes from a one-paragraph intent; an ad hoc intent → spec → plan → build | W1 D1 |
 | **Claude artifacts** | Runnable apps or pages that claude.ai builds and hosts | Viewing the prototype on desktop and phone | W1 D1 |
-| **Claude Code** | Anthropic's coding agent | Main coding agent; named on Day 1 | W1 D1 (named) |
-| **Cursor** | AI code editor with an agent | Named on Day 1 | W1 D1 (named) |
-| **GitHub Copilot** | GitHub's coding assistant and agent | Most-requested in job postings | W1 D1 (named) |
-| **Codex** | OpenAI's coding agent | Named on Day 1 | W1 D1 (named) |
+| **Claude Code** | Anthropic's coding agent (CLI, IDE, desktop, web) | The instructor's agent, run in the VS Code terminal | W1 D1 (named), W1 D2 |
+| **Codex** | OpenAI's coding agent | Supported alternative | W1 D1 (named), W1 D2 |
+| **GitHub Copilot** | GitHub's coding agent; many models | Supported alternative; most requested in job postings | W1 D1 (named), W1 D2 |
+| **Cursor** | AI code editor and agent; own models plus others | Supported alternative | W1 D1 (named), W1 D2 |
+| **OpenCode** | Open-source coding agent; almost any model | Free or cheap route (OpenCode Zen, OpenCode Go) | W1 D2 |
+| **Pi** | Open-source, minimal CLI coding agent; almost any model | Free or cheap route (with OpenRouter) | W1 D2 |
+| **VS Code** | Code editor | Browse files; run the agent in its terminal | W1 D2 |
+| **git, Node, uv** | Version control; JS runtime; Python package manager | Required setup | W1 D2 |
+| **MCP** | Model Context Protocol: standard for plugging tools into agents | Adding Playwright to the agent | W1 D2 |
+| **Playwright MCP** | Microsoft's MCP server for driving Chrome | Lets the agent test its own UI work in a browser | W1 D2 |
+| **Skills** | `SKILL.md` files loaded on demand | Accountable's brand skill | W1 D2 |
+| **Plugins** | Bundles of skills, MCP servers, subagents, hooks | `frontend-design` from Anthropic's marketplace | W1 D2 |
+| **skills.sh** | Vercel's public skills marketplace (`npx skills`) | Installing published skills | W1 D2 |
+| **Artificial Analysis** | Model comparison site (intelligence, speed, cost) | Choosing a model | W1 D2 |
+| **OpenAI API, AWS Bedrock, OpenRouter** | Inference APIs (OpenRouter routes to other providers) | Examples of the "software" layer | W1 D2 |
 | **Jira** | Atlassian work tracker | Level-4 example: a ticket assigned to an agent, which raises a PR | W1 D1 (named) |
 
 ---
@@ -37,10 +48,83 @@
 **Gotchas**
 - On the free plan the link isn't public. Log in with the same account on the other device.
 
-## Coding agents: Claude Code, Cursor, GitHub Copilot, Codex
+## Coding agents in general
 
-**What they are:** Tools that read and write code in your repo autonomously.
+**What they are:** An LLM in a harness optimized for writing code: tools (read/write files, run commands), a loop, and a goal. Picking one means picking a **harness** and a **model** (W1 D2).
+
+| Harness | Model family | Surfaces |
+|---|---|---|
+| Claude Code | Anthropic Claude | CLI, IDE, desktop, web |
+| Codex | OpenAI | All four |
+| GitHub Copilot | Many | All four (CLI sometimes disabled by enterprises) |
+| Cursor | Own (Grok) + others | All four |
+| OpenCode | Almost any | Most |
+| Pi | Almost any | CLI only |
+
+**Shared conventions:** `/` lists commands; `/model`, `/compact`, `/skills`, `/mcp` exist almost everywhere (full mapping in [Week1/tools_and_commands.md](Week1/tools_and_commands.md)). All read markdown and an `AGENTS.md` in the repo root. Each has a project config folder (`.claude/`, `.codex/`, …) and a home config folder.
 
 **Job-market signal (W1 D1, instructor's analysis):** Of postings that name a tool, the most requested are Copilot, Claude Code and Cursor, then Codex.
 
-*Commands, config and extension points (MCP, skills, subagents, hooks) start in W1 D2.*
+## Claude Code
+
+**What it is:** Anthropic's coding agent. Started as a terminal side project by Boris Cherny; its CLI success made every vendor ship one. Needs Pro ($20/month) or higher, or API credits. No free route.
+
+**For:** The course's reference agent, run in the VS Code terminal so files are visible alongside.
+
+**Key commands:** `claude`, `/login`, `/model`, `/effort`, `/context`, `/compact`, `/clear`, `/usage`, `/memory`, `/permissions`, `/mcp`, `/skills`, `/plugin`, `/statusline`, Shift+Tab for modes, Ctrl+C twice to quit. Full list: [Week1/tools_and_commands.md](Week1/tools_and_commands.md).
+
+**Config**
+- **Instructions:** `CLAUDE.md` in the repo, else `AGENTS.md` (from v2.1.277). Personal: `~/.claude/CLAUDE.md`. Both are loaded and merged.
+- **Settings:** `.claude/settings.json` (project), `.claude/settings.local.json` (local, gitignored), `~/.claude/settings.json` (user), managed (IT). Precedence managed > local > project > user; lists merge.
+- **Permission modes:** Auto (default; a background model decides what needs approval), Manual, Accept edits, Plan, and Bypass (only with a launch flag). Rules: deny → ask → allow; deny applies in every mode; Auto sets aside broad allow rules that would let the agent run any code.
+- **MCP:** `.mcp.json` for project servers; approval of each project server is stored per person in `settings.local.json`. Uses MCP tool search (tool names load up front, definitions on demand) rather than Code Mode.
+- **Auto memory:** saves its own notes across sessions. The instructor turns it off via `/memory`.
+
+**Gotchas**
+- A repo `CLAUDE.md` hides `AGENTS.md`. Keep only one, or make CLAUDE.md contain `@AGENTS.md`.
+- At the "new MCP server" prompt, Enter selects *Continue without*.
+- Restart after adding MCP servers or skills.
+
+## OpenCode and Pi
+
+**OpenCode:** open-source agent; `/connect` picks a provider (its own free and cheap models via OpenCode Zen, the OpenCode Go subscription, or providers such as OpenAI). Code Mode on by default for MCP.
+**Pi:** lightweight, unopinionated, CLI only; pair with OpenRouter for free or cheap models; plugins via `pi install`. Code Mode on for MCP.
+**Gotcha:** free models mean rate limits and more retries; budget patience.
+
+## MCP (Model Context Protocol)
+
+**What it is:** A standard way to connect tools written by someone else to any agent (coding agents, claude.ai, ChatGPT, your own agents). Its impact comes from adoption, not technical novelty.
+
+**Key usage (Claude Code):** `claude mcp add -s project <name> -- <launch command>` writes `.mcp.json`. Without `-s project` the server goes to `~/.claude.json`, private to you. `/mcp` lists servers and their tools.
+
+**Gotchas**
+- MCP results are a prompt-injection route (W1 D2 frustration #8; security later in the course).
+- Tool definitions take context; agents differ in how they save it (tool search, Code Mode).
+
+## Playwright MCP
+
+**What it is:** Microsoft's MCP server (`npx @playwright/mcp@latest`) giving an agent ~25 tools to drive Chrome: navigate, fill forms, press keys, type, go back, screenshot.
+**For:** Letting the agent check and test the UI it builds.
+**Gotcha:** Needs Chrome installed.
+
+## Skills
+
+**What it is:** A folder `.claude/skills/<name>/` with a `SKILL.md`: YAML frontmatter (`name`, `description`) always in context; the body, and any files or scripts it references, read only when the description says it's relevant.
+**For:** Project-specific know-how loaded on demand (e.g. a brand guide). Each skill also becomes a `/name` command, can be switched on and off, and can live at user or project scope.
+**Gotcha:** Functionally the same as an AGENTS.md line pointing to a doc; the gain is harness convenience, not new capability.
+
+## Plugins
+
+**What it is:** A bundle of skills, MCP servers, subagents and hooks, installed from a **marketplace**. Not a cross-agent standard. Anthropic's official marketplace is built into Claude Code; companies can run their own with approved plugins.
+**Key usage:** `/plugin` → Discover → install at user or project scope. Project installs are recorded in `.claude/settings.json` (`enabledPlugins`).
+**Example:** `frontend-design` (Anthropic): improves UI work.
+
+## Artificial Analysis
+
+**What it is:** artificialanalysis.ai, comparing models on a blended intelligence index, speed and price.
+**Key chart:** intelligence vs cost (log scale) with the Pareto front.
+**Gotcha:** The index is one company's blend, and benchmarks can be gamed. Test candidates on your own task.
+
+## Inference providers
+
+**OpenAI API / platform**, **AWS Bedrock** (run inference) and **OpenRouter** (one API that routes to other providers). Priced per million input, cached input and output tokens.

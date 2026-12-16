@@ -42,7 +42,7 @@ Topics the course promises, by area:
 The course builds one product across both weeks, ending in a capstone. It's called **Accountable**. It starts as a CRM, much like the Day 1 sales pipeline prototype, and grows into a complete **business operating system**. Each student builds their own version for a business area of their choice. The name has two meanings: it's an account-management business OS, and a human stays accountable for the product.
 
 - **The user's domain:** undecided.
-- **Repo:** not yet named.
+- **Repo:** a clone of `github.com/ed-donner/accountable`; instructor checkpoints are branches such as `week1day2-end`.
 
 Day-level material stays in the week folders. **`project.md`** holds the view across weeks: the current architecture, key decisions and open gaps. Keep it describing the current state, not a timeline.
 
@@ -51,8 +51,10 @@ Refine this table as the course introduces tools.
 
 | Layer | Technology |
 |---|---|
-| **Coding agents** | Claude Code, Cursor, GitHub Copilot, Codex |
-| **Agent extensions** | MCP, skills, subagents, hooks |
+| **Coding agents** | Claude Code, Cursor, GitHub Copilot, Codex, OpenCode, Pi |
+| **Agent extensions** | MCP (Playwright), skills, plugins, subagents, hooks |
+| **Dev environment** | VS Code, git, Node, uv |
+| **Model choice** | artificialanalysis.ai |
 | **Prototyping** | claude.ai artifacts |
 | **Work tracking** | Jira / Atlassian |
 | **SDLC frameworks** | Anthropic AI-Native SDLC, AWS AI-DLC v2, Atlassian AI SDLC playbook |

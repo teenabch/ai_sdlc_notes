@@ -4,7 +4,7 @@
 **In progress.** A scan-first recall layer for Week 1. Go to the day summaries for depth.
 
 ## 2. Week Theme
-Getting ready for industry today: using coding agents as an individual (level 2) and consistently across a team (level 3). Recurring ideas: state the intent clearly, gate the agent's work with human-reviewed documents, and a human stays accountable.
+Getting ready for industry today: using coding agents as an individual (level 2) and consistently across a team (level 3). Recurring ideas: state the intent clearly, gate the agent's work with human-reviewed documents, keep the agent's context lean (progressive disclosure), share agent setup through the repo, and a human stays accountable.
 
 ## 3. The Week in One Page
 *Written when the week is complete.*
@@ -33,12 +33,46 @@ Coding agents move the bottleneck from writing code to reviewing and testing it,
 - Most market numbers today were unsourced; hold them loosely.
 - Homework: skim Anthropic's AI-Native SDLC playbook before W1 D3.
 
+### W1 D2 — Coding agents crash course
+[Day2_summary.md](Day2_summary.md)
+
+An agent is an LLM with tools in a loop to achieve a goal: an LLM in a harness. Configuring that harness through files at four scopes, while keeping the context window lean, is most of the day-to-day skill.
+
+| Concept | The one thing |
+|---|---|
+| LLM → product | Six tricks above the model: autoregression, chat, reasoning, memory illusion, context, tools |
+| Tool calling | The LLM emits text; the software does the action |
+| Coding agent | Harness + model; two choices, not one |
+| Progressive disclosure ⭐ | AGENTS.md and skill frontmatter point; the agent reads the rest on demand |
+| Scopes ⭐ | Managed > local > project > user; single values override, lists merge |
+| Permissions | Auto mode + deny/ask/allow rules; deny always wins |
+| MCP / skills / plugins | Others' tools / on-demand markdown / an installable bundle |
+| Context hygiene | `/compact` at ~⅓ full; `/clear` between tasks |
+
+**Remember**
+- A repo CLAUDE.md hides AGENTS.md in Claude Code.
+- Team setup goes at project scope; personal choices at local or user.
+- Auto mode beats Manual because of decision fatigue.
+- Test models on your own task; leaderboards are blended.
+- 18 frustrations: awareness is the first mitigation.
+
 ## 5. Traps That Bite
 
 | Trap | What makes it silent | Day |
 |---|---|---|
 | One-shot build drops requirements | The app works and looks finished; the missing pieces (stage on new deals, mobile layout) only show if you check against the intent | W1 D1 |
 | Demo mistaken for production | A prototype runs fine, which hides missing tests, security and maintainability | W1 D1 |
+| CLAUDE.md present, AGENTS.md ignored | Claude Code loads one file and runs normally; your cross-agent instructions just don't apply | W1 D2 |
+| MCP server declined at first prompt | Enter selects "Continue without"; the agent works, minus the tools you expected | W1 D2 |
+| Config edit not saved | The file looks right in the editor; the agent reads the old one on disk | W1 D2 |
+| Over-broad personal rule | "Avoid purple" quietly overrode a purple brand colour | W1 D2 |
+| `@` imports bloat context | Docs look neatly split, but all of it loads into every session | W1 D2 |
+| Rubber-stamping in Manual mode | Every action was "approved", so the risky one looks sanctioned | W1 D2 |
+| Agent jumps to a conclusion | A confident "known problem" diagnosis leads to a full rewrite that fixes nothing | W1 D2 |
+| Tests edited to pass | The suite goes green because the agent hard-coded results | W1 D2 |
+| Model names or APIs downgraded | The agent swaps a newer model or API for one it knows; code still runs | W1 D2 |
+| Context rot / lossy compaction | Answers degrade or forget earlier decisions with no error | W1 D2 |
+| Prompt injection via MCP or web | Hidden instructions are followed as if they were yours | W1 D2 |
 
 ## 6. Gaps to Revisit
 
@@ -46,11 +80,14 @@ Coding agents move the bottleneck from writing code to reviewing and testing it,
 
 | Question | Resolution |
 |---|---|
-| — | — |
+| What is the Accountable repo? | `github.com/ed-donner/accountable`, cloned to `~/projects`; checkpoints are branches (W1 D2) |
+| How does Claude Code save context with MCP? | MCP tool search: names load first, definitions on demand; no Code Mode (course guide, W1 D2) |
 
 **Open**
 
 - 🔴 Pick a business domain for Accountable.
-- 🟡 Full Anthropic AI-Native SDLC: documents, gates, hooks (W1 D3). Harness engineering (later in Week 1). Avoiding "drowning in code reviews" (promised across the course).
+- 🟡 Full Anthropic AI-Native SDLC: documents, gates, hooks (W1 D3). Harness engineering (W1 D4). Subagents and hooks (later). Avoiding "drowning in code reviews" and mitigating the 18 frustrations (promised across the course). Prompt-injection security (later).
 - 🟡 AWS AI-DLC v2 and Atlassian playbook details (Week 2).
 - 🔵 Sources behind the Day 1 statistics (PRs +76%, 5× review time, 25% slop).
+- 🔵 What `docs/TECH_STACK.md` commits Accountable to.
+- 🟣 Auto Mode's Soft allow / Soft deny / Hard deny hints in `/permissions`; building a company plugin marketplace; desktop and web agent surfaces.

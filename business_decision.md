@@ -11,3 +11,19 @@ How the instructor reasons about team adoption, cost of agents, vendor claims, c
 **The reasoning:** Postings asking for AI coding expect level 2 or 3 (about 70/30); senior roles lean toward level 3; level 4 is where things are heading.
 **Limits:** Based on one person's analysis of postings at one point in time.
 **Quote:** *"To be well positioned for roles today, you need to have expertise in levels two and three… and you need to have some awareness, a nod to level four."*
+
+### Choose models by testing on your own task, not by leaderboards
+**Source:** W1 D2 — Artificial Analysis and the Pareto front
+**Attribution:** Stated
+**The habit:** Shortlist models from the intelligence vs cost Pareto front, then test the candidates on your own work, weighing intelligence, speed and cost.
+**The reasoning:** There's no best LLM, only the right one for the task. Leaderboard intelligence is one company's blended index, and benchmarks can be gamed.
+**Limits:** The leaderboard is still a good first filter; it shouldn't be the last one.
+**Quote:** *"To be sure about the right model for your business task, you need to test the model against your business task. Never trust benchmarks too much, they can be gamed."*
+
+### Count the productivity tax on readers
+**Source:** W1 D2 — the 18 frustrations
+**Attribution:** Stated
+**The habit:** Judge AI-generated output by its total cost to everyone who must read it, not only by the time it saved you.
+**The reasoning:** A 10× gain for the author can add, say, a 10% reading burden for each of 100 colleagues. Generated reports and emails are the worst case.
+**Limits:** The figures are illustrative, not measured.
+**Quote:** *"That 10% tax doesn't just apply to one person, it applies to say 100 people that all get to see the code I've generated."*
