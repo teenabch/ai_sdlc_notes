@@ -4,7 +4,7 @@
 **In progress.** A scan-first recall layer for Week 1. Go to the day summaries for depth.
 
 ## 2. Week Theme
-Getting ready for industry today: using coding agents as an individual (level 2) and consistently across a team (level 3). Recurring ideas: state the intent clearly, gate the agent's work with human-reviewed documents, keep the agent's context lean (progressive disclosure), share agent setup through the repo, and a human stays accountable.
+Getting ready for industry today: using coding agents as an individual (level 2) and consistently across a team (level 3). Recurring ideas: state the intent clearly, gate the agent's work with human-reviewed documents committed to the repo, keep the agent's context lean (progressive disclosure), share agent setup through the repo, and a human stays accountable. You don't have to read every line; you ask tough questions and check evidence.
 
 ## 3. The Week in One Page
 *Written when the week is complete.*
@@ -56,6 +56,28 @@ An agent is an LLM with tools in a loop to achieve a goal: an LLM in a harness. 
 - Test models on your own task; leaderboards are blended.
 - 18 frustrations: awareness is the first mitigation.
 
+### W1 D3 — Anthropic's AI-Native SDLC, built end to end
+[Day3_summary.md](Day3_summary.md)
+
+Six familiar stages with new work inside them. The engineer wears a different hat at each stage and commits one deliverable per stage on a branch. The bottleneck moves from building to intent, review and test.
+
+| Concept | The one thing |
+|---|---|
+| Hats | Product owner → engineer → QA → reviewer and release manager → product owner |
+| Plan | The agent interviews you on `intent.md`; override defaults; success criteria included |
+| Design | Spec with concerns at the top; three mockups, choose or combine |
+| Build ⭐ | `plan.md` (files, order, risks, proof), questioned hard, then built after `/clear` |
+| Test | One `npm test`, Playwright compare with the mockup, then you check the intent |
+| Deploy ⭐ | Human-written `REVIEW.md`, review until clear; the agent can't pass the production gate |
+| Maintain | Monitoring → diagnosis → human decides; Ideas for later in STATUS.md |
+
+**Remember**
+- Reverse traceability (spec ID → phase → test) caught what the forward map hid.
+- Review depth follows size, risk and impact; always read the concerns.
+- Relentless agents need measurable goals and watching for rabbit holes.
+- Opus-class for plan and design, Sonnet-class for the build.
+- Code quality was skipped on purpose; W1 D4 adds the harness.
+
 ## 5. Traps That Bite
 
 | Trap | What makes it silent | Day |
@@ -73,6 +95,13 @@ An agent is an LLM with tools in a loop to achieve a goal: an LLM in a harness. 
 | Model names or APIs downgraded | The agent swaps a newer model or API for one it knows; code still runs | W1 D2 |
 | Context rot / lossy compaction | Answers degrade or forget earlier decisions with no error | W1 D2 |
 | Prompt injection via MCP or web | Hidden instructions are followed as if they were yours | W1 D2 |
+| Interview answered with every default | The intent looks agreed, but it records the agent's assumptions, not your decisions | W1 D3 |
+| Success criteria only check features | Every feature passes and the business problem can still be unsolved | W1 D3 |
+| Plan's forward requirement map looks complete | Phases can be out of order and requirements untested; only the reverse table shows it | W1 D3 |
+| Green test suite taken as done | The look, the newcomer test and the problem statement need a human check | W1 D3 |
+| Agent's own traceability script trusted | It reported coverage while missing gaps | W1 D3 |
+| Agent chases an environmental glitch | Wi-Fi trouble read as an app bug; an hour of confident, wasted work | W1 D3 |
+| Review fixes not re-reviewed | Fixes can bring new problems; a single round looks finished | W1 D3 |
 
 ## 6. Gaps to Revisit
 
@@ -82,12 +111,16 @@ An agent is an LLM with tools in a loop to achieve a goal: an LLM in a harness. 
 |---|---|
 | What is the Accountable repo? | `github.com/ed-donner/accountable`, cloned to `~/projects`; checkpoints are branches (W1 D2) |
 | How does Claude Code save context with MCP? | MCP tool search: names load first, definitions on demand; no Code Mode (course guide, W1 D2) |
+| What are the Anthropic SDLC's documents and gates? | intent → spec + mockup → plan + code → tests → REVIEW.md + human merge → STATUS.md; one commit per stage (W1 D3) |
+| What does `docs/TECH_STACK.md` commit Accountable to? | React/Vite/TS frontend, FastAPI on uv, SQLite via SQLAlchemy Core, `npm` root commands, Vitest/pytest/Playwright; Supabase and Render later (W1 D3) |
 
 **Open**
 
 - 🔴 Pick a business domain for Accountable.
-- 🟡 Full Anthropic AI-Native SDLC: documents, gates, hooks (W1 D3). Harness engineering (W1 D4). Subagents and hooks (later). Avoiding "drowning in code reviews" and mitigating the 18 frustrations (promised across the course). Prompt-injection security (later).
+- 🔴 Check your MVP yourself: the success criteria, a newcomer test, Ideas for later in STATUS.md. (Windows first run: fine. Mac untried.)
+- 🟡 Code quality of the generated MVP and harness engineering (W1 D4). Subagents and hooks (later). Avoiding "drowning in code reviews" and mitigating the 18 frustrations (promised across the course). Prompt-injection security (later).
+- 🟡 Real deployment (Render, Supabase), Maintain-stage monitoring and runbooks, and the team-scale version of the SDLC (later).
 - 🟡 AWS AI-DLC v2 and Atlassian playbook details (Week 2).
 - 🔵 Sources behind the Day 1 statistics (PRs +76%, 5× review time, 25% slop).
-- 🔵 What `docs/TECH_STACK.md` commits Accountable to.
-- 🟣 Auto Mode's Soft allow / Soft deny / Hard deny hints in `/permissions`; building a company plugin marketplace; desktop and web agent surfaces.
+- 🔵 Is skipping plan mode right for your agent? The handbook suggests it; the instructor doesn't use it.
+- 🟣 Auto Mode's Soft allow / Soft deny / Hard deny hints in `/permissions`; building a company plugin marketplace; desktop and web agent surfaces; Claude Design (named, not shown); hooks as deploy controls.

@@ -148,6 +148,101 @@ content into it. Then delete docs/BRAND.md and remove its line from AGENTS.md.
 Please read the entire repo and summarize everything for me. Don't start work.
 ```
 
+## Git: branch per change, PR to share (W1 D3)
+
+| Action | Command |
+|---|---|
+| Add your fork as a second remote | `git remote add fork https://github.com/<username>/accountable.git` (after **Fork** on github.com) |
+| Start a branch for the change | `git checkout -b mvp` |
+| Start from the instructor's Day 2, keeping yours | `git branch my-day2` · `git checkout --no-track -B main origin/week1day2-end` · `git checkout -b mvp` |
+| Which branch am I on? | `git branch` (shows `* mvp`) · `git status` |
+| Commit a stage deliverable | `git add .` · `git commit -m "<Stage>: <deliverable>"` |
+| Check the stage commits | `git log --oneline -7` |
+| Merge and tidy up | `git checkout main` · `git merge mvp` · `git branch -d mvp` |
+| Catch up to the instructor | `git checkout week1day3-end` |
+
+**Stage commit messages, in order:** `Plan: intent.md agreed` · `Design: spec.md` · `Design: chosen mockup` · `Build: plan.md` · `Build: the MVP` · `Test: check command` · `Deploy: review fixes` · `Maintain: ideas for later`
+
+## Accountable commands (W1 D3)
+
+| Command | Does |
+|---|---|
+| `npm run dev` | Sets up on first run, starts backend and frontend, prints the address |
+| `npm test` (`npm run test`) | Every test layer; fails if any test fails |
+| `npm run seed` | Reset to the sample data (asks first; `--yes` skips) |
+| `npm run empty` | Delete every record to start with real data (asks first; `--yes` skips) |
+| `Ctrl+C` | Stop the app |
+
+## The six-stage prompts (W1 D3)
+
+Why each step works: [Day3_summary.md](Day3_summary.md). How to write each document: [doc_pattern/](../doc_pattern/README.md).
+
+**Plan: interview**
+```text
+Read docs/intent.md and interview me about anything unclear or missing: scope, users, constraints and what success looks like. Then update intent.md with my answers.
+```
+
+**Design: spec**
+```text
+Read docs/intent.md and write docs/spec.md with the requirements and the design for the MVP. Use the brand skill. List any concerns at the top.
+```
+
+**Design: mockups**
+```text
+Make three different mockups of the MVP's dashboard and pipeline as HTML files in docs/mockups/, following spec.md and the brand skill. Take a screenshot of each with Playwright and save it beside the HTML.
+```
+Then: "Record my choice and my reasons in docs/spec.md." To combine mockups: "Take the dashboard from mockup 2 and the pipeline from mockup 3, improve the funnel, update spec.md and make another mockup."
+
+**Build: plan**
+```text
+Read docs/intent.md and docs/spec.md and write docs/plan.md with four sections: Files that change, Order of work, Risks and Proof. Order the work in phases. Proof lists the unit and end-to-end tests. Don't write any code yet.
+```
+
+**Build: questions to ask about the plan**
+```text
+What could this break? Which step is riskiest? What did you decide against?
+```
+```text
+Make a table, spec ID by spec ID, showing which phase delivers each one and which test proves it.
+```
+```text
+Are you satisfied that the packaging structure is well designed and a good foundation for the future? I don't want over-engineered abstractions or helpers, but I do want a sensible foundation for future expansion.
+```
+```text
+I'm not an expert in this area. Justify this choice to me in non-technical terms, with evidence.
+```
+
+**Build: the build** (after `/clear`)
+```text
+Implement docs/plan.md, following its order of work. Write the tests in its Proof section and run them as you go. Leave the commits to me.
+```
+
+**Test**
+```text
+Make sure npm test runs all the unit and end-to-end tests and fails if any fail. Add it to AGENTS.md, run it, fix failures until it passes, and show me the output.
+```
+```text
+Start the app, use Playwright to compare it with the chosen mockup, and fix anything material or unexpected. Show me the screenshots.
+```
+
+**Deploy: review** (after `/clear`; repeat until clear)
+```text
+Review this branch against main with docs/REVIEW.md. Report only, skip style.
+```
+```text
+Record these issues in docs/STATUS.md, then fix them all, including the nits, and test again. Extend the tests to cover these and anything similar in other areas.
+```
+
+**Maintain**
+```text
+Here's what I noticed using the app: [your notes]. Add these to docs/STATUS.md under Ideas for later, one line each.
+```
+
+**Share**
+```text
+Share today's documents in a pull request to community_contributions, following course/for_agents/AGENT_GIT_GUIDE.md.
+```
+
 ## Mis-heard transcript terms
 
 | Transcript | Likely meaning |
@@ -155,3 +250,6 @@ Please read the entire repo and summarize everything for me. Don't start work.
 | "cloud agents" | Cloud-hosted coding agents (a Week 2 topic), not "Claude agents". Confirm when covered |
 | "a tilde, which is a hyphen that is curly" | `~`, the home folder |
 | `/plugins` | `/plugin` in Claude Code; `/plugins` in Codex and OpenCode |
+| "Silent Calls section" | The spec's *Calls made where the intent was silent* |
+| "Accountable with a CRM" | The `crm/` package inside the backend's `accountable` package |
+| "course folder under instructions" | `course/instructions/week1day3.md` in the course repo |

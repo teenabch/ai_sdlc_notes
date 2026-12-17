@@ -53,7 +53,9 @@ Refine this table as the course introduces tools.
 |---|---|
 | **Coding agents** | Claude Code, Cursor, GitHub Copilot, Codex, OpenCode, Pi |
 | **Agent extensions** | MCP (Playwright), skills, plugins, subagents, hooks |
-| **Dev environment** | VS Code, git, Node, uv |
+| **Dev environment** | VS Code, git (branch per change, fork + PR), Node, uv |
+| **Accountable stack** | React + Vite + TypeScript, FastAPI (Python 3.12), SQLite via SQLAlchemy Core; later Supabase, Render |
+| **Testing** | Vitest, pytest, Playwright Test, behind one `npm test` |
 | **Model choice** | artificialanalysis.ai |
 | **Prototyping** | claude.ai artifacts |
 | **Work tracking** | Jira / Atlassian |
@@ -82,8 +84,10 @@ ai_sdlc/
 │   ├── Day1_raw.md          # Lecture transcript or raw notes
 │   ├── Day1_summary.md      # Organized summary
 │   ├── lecture_code/        # Course-provided labs, coursework and specs
-│   ├── code_example/        # Created ONLY on request
-│   │   └── DayX.md
+│   │   └── plan_X/          # The user's own project documents from Day X
+│   ├── code_example/
+│   │   ├── DayX.md          # Created ONLY on request
+│   │   └── agentic_coding_X.md  # Ask first when lecture_code/plan_X/ exists
 │   ├── week_summary.md      # Recall layer for the week
 │   └── tools_and_commands.md # Cheat sheet for the week
 ├── Week2/                   # Same structure
@@ -113,6 +117,7 @@ A topic that spans several homes is split between them. For example, spec-driven
 - **week_summary.md** — A scannable recall layer, not a second copy of the day summaries. Format in rule 6.
 - **tools_and_commands.md** — Scannable cheat sheet of every CLI command, config, prompt pattern, slash command and shortcut from the week. Essentials only. No gotchas, except a short block for mis-heard transcript terms.
 - **lecture_code/** — Labs, coursework and specs taken from the course materials. Treat as source material: see rule 9.
+- **lecture_code/plan_X/** — The documents the user produced on their own Accountable build on Day X (e.g. `intent.md`, `spec.md`, `plan.md`, `REVIEW.md`, `STATUS.md`, `TECH_STACK.md`). These are the user's work, not course material: compare them with the instructor's version, and feed them into the "From my own use" sections of `doc_pattern/`, into `project.md` and into the day summary's "Your build" section. Never edit them.
 - **sdlc.md** — Every published AI SDLC framework the course covers. It opens with an at-a-glance table (`| Publisher | Name | Stages | Artifact per stage | Vendor tilt | First seen |`). Each framework gets the same card: **Stages**, **Documents and gates**, **Human role**, **Tooling it assumes**, **Vendor pitch to discount**, **Source**. It ends with **Where they agree**, **Where they differ**, and a mapping to the five adoption levels. Record each framework as its publisher presents it, and keep the instructor's critique separate.
 - **framework.md** — For each tool or service: what it is, what it's for, key commands and config, gotchas. Keep an at-a-glance table at the top.
 - **design_pattern.md** — Two parts. **Workflow patterns**: intent → spec → plan → build, spec-driven development, harness design, context and rules files, subagents, agent teams, hooks as guardrails, test-first with agents. **Team patterns**: shared standards, review strategy, governance across teams, agents as teammates, human approval gates. For each: its shape, when to use it, a course example, trade-offs. Include a "Choosing a Pattern" guide.
@@ -120,6 +125,14 @@ A topic that spans several homes is split between them. For example, spec-driven
 - **metrics.md** — Every metric the course uses to judge coding agents, the SDLC or the software they produce, grouped by family: delivery flow (PR volume, review time), quality (defects, AI slop, test and eval results), cost and usage (tokens, spend caps), market signals. Opens with an at-a-glance table (`| Metric | Answers | Blind spot | First seen |`) and the ground rules that apply to all metrics. Each metric gets the same card: **Measures**, **Formula**, **Worked example** (one small example with course numbers), **Blind spot**, **Code or source**. Ends with a "Choosing a Metric" guide. Merge new content into the existing card for that metric rather than adding a per-day section.
 - **project.md** — See *The Project*.
 - **business_solution.md** — Each business need of the user's Accountable domain: why the business cares, the implementation that meets it, the evidence so far and its status. Ends with a reverse index from implementation to needs. Not gated; it records needs and course implementations, not the instructor's judgment.
+- **code_example/agentic_coding_X.md** — A reusable guide built from `lecture_code/plan_X/`, for driving a coding agent on *any* project, not only Accountable. It explains why each document exists and how it's structured. Format:
+  - It opens with a source line and an **Overview** table (`| Sections | Lab part | What it builds |`).
+  - It holds the file set (a table of each file, the question it answers, who writes it, who approves it, its stage and its commit) and why the work is split this way.
+  - One section per document: why it exists, a fill-in skeleton, what made the user's version work, the prompt, and what to check before committing.
+  - How the files link (traceability).
+  - A session-flow table, and a table for scaling the set up or down to other kinds of project.
+
+  Quote the user's documents as examples, but keep the guide project-agnostic.
 - **code_example/DayX.md** — The day's reusable snippets, prompts and config in lab order, each with a one-line what/why. No theory. Opens with an **Overview** table under the source line: `| Sections | Lab part | What it builds |`, one row per group of numbered sections, covering every section.
 - **engineering_decision.md** — How the instructor decides on workflow, harness design, tooling, architecture, code practice, review and failure modes. Not what tools do.
 - **business_decision.md** — How the instructor reasons about team adoption, cost of agents, vendor claims, careers and the job market, and ROI.
@@ -194,11 +207,11 @@ A topic that spans several homes is split between them. For example, spec-driven
    - **Traps**: `| Trap | What makes it silent | Day |`. A trap qualifies only if the operation **succeeds and the result is wrong**, such as an agent that ships code that passes but misses the intent, or a hook that never fires. Anything that fails loudly stays in the day summary.
    - **Gaps**: resolved items go in a `| Question | Resolution |` table. Open items group by action: 🔴 blocking for the project · 🟡 deferred by the instructor · 🔵 curiosity · 🟣 tool surface never shown. Merge related questions into one line.
 
-7. **Do not** create `code_example/DayX.md` unless asked. On code-heavy days, offer one. If asked, confirm the source paths first.
+7. **Do not** create `code_example/DayX.md` unless asked. On code-heavy days, offer one. If asked, confirm the source paths first. **`code_example/agentic_coding_X.md` is ask-first too.** When `lecture_code/plan_X/` exists, ask "Do you want me to create agentic_coding_X.md from plan_X?" and create it only if the user says yes. If a later day changes how a document is written, offer to update the existing guide in place rather than repeating it.
 
 8. **Help the user learn.** While they work through a lab, explain and give hints. Don't write the lab's solution unless asked.
 
-9. **Treat `lecture_code/` as source material.** Don't edit it unless asked. Read only what the current day covers or what the user names. Don't read ahead, since later material spoils the labs. If a day seems to need something else, ask.
+9. **Treat `lecture_code/` as source material.** Don't edit it unless asked. `plan_X/` folders hold the user's own documents (see File Purposes): read them in full when processing Day X. Read only what the current day covers or what the user names. Don't read ahead, since later material spoils the labs. If a day seems to need something else, ask.
 
 10. **Keep the course and current facts separate.** This field moves fast. Summaries record what the course teaches. If a model, tool, statistic or claim looks outdated or wrong, flag it instead of silently correcting it.
 

@@ -20,7 +20,95 @@ Each gate is an explicit "don't start the next step yet" instruction. How to wri
 
 **Course example (W1 D1):** The same pipeline-tracker intent, run one-shot vs. staged. The staged run gave stage selection on new deals, Won/Lost actions, a reset menu and a proper mobile layout. That came from the process alone, with no human edits to the documents.
 
-**Trade-offs:** Costs extra round trips and review time. It pays off when hidden requirements matter. In the AI-Native SDLC it grows into repo documents (intent, design, plan) produced in the Plan, Design and Build stages (see [sdlc.md](sdlc.md)).
+**Trade-offs:** Costs extra round trips and review time. It pays off when hidden requirements matter. In the repo it grows into the six-stage branch below.
+
+### Six-stage SDLC on a branch
+
+**Shape**
+1. `git checkout -b <change>` for each major change.
+2. Run Plan → Design → Build → Test → Deploy. Each stage leaves a document or evidence in `docs/`.
+3. The human reviews each deliverable and commits it with a stage-named message (`Plan: intent.md agreed` … `Deploy: review fixes`). The agent is told "leave the commits to me".
+4. Run the tests once more, then the human merges into `main` and deletes the branch.
+5. Maintain: use the product, record ideas in STATUS.md, and start the next intent from them.
+
+Stage-by-stage detail: [Week1/Day3_summary.md](Week1/Day3_summary.md#2-the-six-stages-at-a-glance). The framework: [sdlc.md](sdlc.md).
+
+**When to use:** Any change big enough to need an intent: an MVP, or a new business area.
+
+**Course example (W1 D3):** The Accountable MVP took seven commits on `mvp`, merged into `main`. `git log --oneline -7` reads as the stage history.
+
+**Trade-offs:** Hours of agent time (the build alone was ~3 h) and real review effort. Git is a hurdle for some, but the agent can explain it and run it. This is the individual form (level 2); the team form comes later.
+
+### Intent interview
+
+**Shape:** Give the agent the draft intent and ask it to interview you about what's unclear or missing (scope, users, constraints, success). Answer its multiple-choice rounds, overriding its recommendations where you disagree. Then read the diff and commit.
+
+**When to use:** Every Plan stage, starting from a draft or from an empty file.
+
+**Course example (W1 D3):** Three rounds of four questions. They settled delete behavior, the close date on Won, timeline scope, and a contact becoming a customer on Won. They added an organization timeline and a success criterion tied to the problem. The instructor overrode two answers: organization became required, and the probabilities more pessimistic.
+
+**Trade-offs:** Quick to do. If you pick every recommendation, you learn only what the agent would have assumed anyway, though at least it's now written down.
+
+### Generate three mockups, choose or combine
+
+**Shape:** Ask for three *different* HTML mockups of the key screens, following the spec and the brand skill, with a Playwright screenshot each. Compare them, choose one or ask for a combination, and record the choice and reasons in the spec.
+
+**When to use:** The Design stage of anything with a UI, where taste is the human's contribution.
+
+**Course example (W1 D3):** Mockup 1 was conventional, 2 balanced, and 3 over-designed but with the best board. The instructor chose mockup 4: mockup 2's dashboard, mockup 3's pipeline, and a better vertical funnel.
+
+**Trade-offs:** ~13 minutes of agent time. Mockups have dead tabs, and their figures are examples. The chosen mockup becomes the reference the Test stage compares against.
+
+### Question the plan
+
+**Shape:** Before approving the plan, ask pointed questions even where you aren't the expert:
+- risk and breakage: what could this break, which step is riskiest, what did you decide against?
+- **reverse traceability**: spec ID → phase → test;
+- structure: is it a good foundation, without over-engineering?
+- "justify this in non-technical terms, with evidence".
+
+Revise until another engineer could build from the plan alone.
+
+**When to use:** Every plan. The instructor calls this "the new engineering": the minutes where the engineer adds the most value.
+
+**Course example (W1 D3):** The traceability question exposed a hand-wavy script, phases out of order and requirements no test covered. The structure question separated CRM code from shared plumbing.
+
+**Trade-offs:** Your judgment decides how deep to go. You're the boss asking tough questions, not the person reading every line.
+
+### The agent proves its own work
+
+**Shape:**
+1. One command (`npm test`) runs every test layer and fails if any test fails. It goes in AGENTS.md so the agent always uses it.
+2. The agent starts the app and uses Playwright to compare it with the chosen mockup, fixing anything material, and shows screenshots side by side.
+3. The human runs the command, uses the app, and checks the intent's success criteria.
+
+**When to use:** The Test stage, and the end of every build phase.
+
+**Course example (W1 D3):** 657 tests in 1 min 17 s. The visual comparison fixed component widths at two window sizes.
+
+**Trade-offs:** Give the agent a measurable goal and it's relentless. The same tenacity sends it down rabbit holes: the speed-up took ~1.5 h, partly because it took a Wi-Fi glitch for a bug. Watch it, and correct it early.
+
+### Review against a written policy, until clear
+
+**Shape:** The human writes `docs/REVIEW.md`: separate passes for bugs, security, and conformance to the spec and plan; what counts as Important; at most five nits. Then `/clear` and "review this branch against main with REVIEW.md, report only". Record the findings, fix them, extend the tests to similar cases, and review again until nothing Important is left.
+
+How to write the policy: [doc_pattern/review_pattern.md](doc_pattern/review_pattern.md).
+
+**When to use:** The Deploy stage, before every merge.
+
+**Course example (W1 D3):** Three rounds. The first found a security issue, real bugs and five nits worth fixing.
+
+**Trade-offs:** Each round costs agent time, and one fix round included an hour-long sidetrack. This isn't a code-quality review; that harness comes in W1 D4.
+
+### Model by stage
+
+**Shape:** A higher-end model (Opus class) for Plan and Design, where reasoning about intent and requirements matters most. A cheaper one (Sonnet class) for most of the Build.
+
+**When to use:** When plan quota or cost matters.
+
+**Course example (W1 D3):** Stated as the norm; the instructor didn't show switching.
+
+**Trade-offs:** Depends on your plan and budget.
 
 ### Context file as an index (progressive disclosure)
 
@@ -84,6 +172,26 @@ How to write one: [doc_pattern/skill_pattern.md](doc_pattern/skill_pattern.md).
 
 **Trade-offs:** Project scope is visible to everyone and must suit everyone; a too-strict shared rule blocks people, so keep personal preferences out. File names and plugin formats differ between agents.
 
+### The human passes the production gate
+
+**Shape:** The agent may review, fix, test and prepare everything up to the merge. The accountable human runs the final checks, merges and raises the PR. In Maintain, the agent can diagnose, open a PR or follow a runbook, but a notified human decides whether it's fixed now or scheduled.
+
+**When to use:** Every merge to the main branch and every production change.
+
+**Course example (W1 D3):** The handbook says *"the agent may act up to the production gate but cannot pass it."* The instructor ran `git checkout main` → `git merge mvp` → `git branch -d mvp` himself.
+
+**Trade-offs:** The human becomes the bottleneck at the gate. The rest of the course is about keeping that from turning you into a full-time code reviewer.
+
+### Share documents by fork and pull request
+
+**Shape:** Fork the course repo, add the fork as a second remote, push your branch there, and open a PR that adds your documents to a shared folder (`community_contributions/<you>/`) with a README pointing to your fork.
+
+**When to use:** Sharing work across a community or between teams without giving write access.
+
+**Course example (W1 D3):** Five files: intent, spec, plan, REVIEW, README. The agent follows `course/for_agents/AGENT_GIT_GUIDE.md`, and you approve the push.
+
+**Trade-offs:** Needs some git understanding, but the agent can explain and run each step.
+
 ### Company plugin marketplace
 
 **Shape:** Publish a marketplace of approved plugins (skills, MCP servers, subagents, hooks) so teams install vetted bundles from one place.
@@ -108,7 +216,17 @@ Start by picking the **adoption level** the work belongs at. Higher isn't better
 | 4 | Agents as independent teammates (ticket → PR → human approval) | Well-bounded, reviewable tasks | Week 2 |
 | 5 | Autonomous agent teams | A small number of projects | Week 2 (frontier) |
 
-Within a level: use **staged intent → spec → plan → build** whenever the result matters more than speed to a first demo.
+Within a level: use **staged intent → spec → plan → build** whenever the result matters more than speed to a first demo. In a repo, run it as the **six-stage SDLC on a branch**.
+
+Where the human adds the most in the six stages:
+
+| Stage | Pattern |
+|---|---|
+| Plan | Intent interview: override defaults where you disagree |
+| Design | Three mockups: choose or combine |
+| Build | Question the plan, including reverse traceability |
+| Test | The agent proves its own work; you check the success criteria |
+| Deploy | Review against your policy until clear; you merge |
 
 Giving the agent knowledge or abilities, lightest first:
 

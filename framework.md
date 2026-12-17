@@ -12,10 +12,13 @@
 | **Cursor** | AI code editor and agent; own models plus others | Supported alternative | W1 D1 (named), W1 D2 |
 | **OpenCode** | Open-source coding agent; almost any model | Free or cheap route (OpenCode Zen, OpenCode Go) | W1 D2 |
 | **Pi** | Open-source, minimal CLI coding agent; almost any model | Free or cheap route (with OpenRouter) | W1 D2 |
-| **VS Code** | Code editor | Browse files; run the agent in its terminal | W1 D2 |
+| **VS Code** | Code editor | Browse files; run the agent in its terminal; read the agent's changes in Source Control | W1 D2, W1 D3 |
 | **git, Node, uv** | Version control; JS runtime; Python package manager | Required setup | W1 D2 |
 | **MCP** | Model Context Protocol: standard for plugging tools into agents | Adding Playwright to the agent | W1 D2 |
-| **Playwright MCP** | Microsoft's MCP server for driving Chrome | Lets the agent test its own UI work in a browser | W1 D2 |
+| **Playwright MCP** | Microsoft's MCP server for driving Chrome | Lets the agent test its own UI work in a browser; screenshots mockups and compares the app with them | W1 D2, W1 D3 |
+| **Playwright Test, Vitest, pytest** | End-to-end, frontend unit and Python unit test runners | The three test layers behind Accountable's `npm test` | W1 D3 |
+| **git branching + GitHub forks and PRs** | Branch per change, merge, fork, second remote, pull request | The `mvp` branch; sharing documents to `community_contributions` | W1 D3 |
+| **Claude Design** | Anthropic's design product | Named by the Anthropic handbook for the Design stage; not used in the course | W1 D3 (named) |
 | **Skills** | `SKILL.md` files loaded on demand | Accountable's brand skill | W1 D2 |
 | **Plugins** | Bundles of skills, MCP servers, subagents, hooks | `frontend-design` from Anthropic's marketplace | W1 D2 |
 | **skills.sh** | Vercel's public skills marketplace (`npx skills`) | Installing published skills | W1 D2 |
@@ -80,6 +83,13 @@
 - **MCP:** `.mcp.json` for project servers; approval of each project server is stored per person in `settings.local.json`. Uses MCP tool search (tool names load up front, definitions on demand) rather than Code Mode.
 - **Auto memory:** saves its own notes across sessions. The instructor turns it off via `/memory`.
 
+**In the SDLC (W1 D3)**
+- Asked to interview you, it asks multiple-choice questions in tabs, recommended answer first. Arrow keys and Enter select, and you can type your own answer.
+- When it finishes a stage, it suggests the commit (Tab fills in the message).
+- The instructor stays in auto mode rather than plan mode for planning. He names the file to write, and plan mode would write into `.claude/` instead of the repo.
+- `/compact` between related steps (spec → mockups), `/clear` before the build and before each review.
+- A usage limit can stop a long build. Wait for the reset and carry on in the same session.
+
 **Gotchas**
 - A repo `CLAUDE.md` hides `AGENTS.md`. Keep only one, or make CLAUDE.md contain `@AGENTS.md`.
 - At the "new MCP server" prompt, Enter selects *Continue without*.
@@ -104,8 +114,8 @@
 ## Playwright MCP
 
 **What it is:** Microsoft's MCP server (`npx @playwright/mcp@latest`) giving an agent ~25 tools to drive Chrome: navigate, fill forms, press keys, type, go back, screenshot.
-**For:** Letting the agent check and test the UI it builds.
-**Gotcha:** Needs Chrome installed.
+**For:** Letting the agent check and test the UI it builds. In W1 D3: screenshots of each HTML mockup, then a side-by-side comparison of the running app with the chosen mockup at two window sizes.
+**Gotcha:** Needs Chrome installed. A browser window visibly opens while the agent works; that's expected.
 
 ## Skills
 
@@ -128,3 +138,24 @@
 ## Inference providers
 
 **OpenAI API / platform**, **AWS Bedrock** (run inference) and **OpenRouter** (one API that routes to other providers). Priced per million input, cached input and output tokens.
+
+## Test runners (Accountable)
+
+**What they are:** **Playwright Test** (`@playwright/test`, end-to-end tests in a real Chrome; it starts the app itself), **Vitest** (frontend unit tests) and **pytest** (backend unit tests, run with uv).
+**For:** The Test stage. One root command, `npm test`, runs every layer and fails if any test fails. It's recorded in AGENTS.md so the agent always uses it.
+**Gotchas**
+- The tests must use their own database. The plan's top risk was tests wiping real data.
+- Parallel end-to-end workers can take the CPU to 100%. The instructor's 657 tests took 1 min 17 s after a speed-up, and 4 min before it.
+
+## git branching, forks and pull requests
+
+**What it is:** git's branch → commit → merge cycle, plus GitHub forks (your own copy of a repo) and pull requests (proposing your changes back).
+**Key usage:** `git checkout -b mvp` · stage commits · `git log --oneline -7` · `git checkout main` · `git merge mvp` · `git branch -d mvp`. To share: **Fork** on github.com, `git remote add fork https://github.com/<username>/accountable.git`, push, open a PR. Full list: [Week1/tools_and_commands.md](Week1/tools_and_commands.md).
+**Gotchas**
+- The course repo includes agent-readable git guidance (`course/for_agents/AGENT_GIT_GUIDE.md`). Ask the agent to explain or run any step, but approve pushes yourself.
+- Only delete a branch after it's merged.
+
+## Claude Design
+
+**What it is:** Anthropic's design product, which the AI-Native SDLC handbook uses for the Design stage.
+**In the course:** Not used, so that the course works with any coding agent. Mockups are made by the coding agent as HTML instead.

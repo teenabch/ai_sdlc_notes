@@ -27,3 +27,11 @@ How the instructor reasons about team adoption, cost of agents, vendor claims, c
 **The reasoning:** A 10× gain for the author can add, say, a 10% reading burden for each of 100 colleagues. Generated reports and emails are the worst case.
 **Limits:** The figures are illustrative, not measured.
 **Quote:** *"That 10% tax doesn't just apply to one person, it applies to say 100 people that all get to see the code I've generated."*
+
+### Build product-owner and release-manager skills, not only coding
+**Source:** W1 D3 — the hats of the AI SDLC
+**Attribution:** Stated
+**The habit:** Practice writing intent, applying taste to designs, questioning plans and owning the merge, as well as engineering.
+**The reasoning:** Coding agents made the build easier, so the engineer's value moves to intent, review and accountability across all six stages. The instructor bases the material on what job postings ask for.
+**Limits:** One person's reading of job postings at one point in time.
+**Quote:** *"This is the new technical. This is a product engineer."*
