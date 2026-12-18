@@ -25,8 +25,16 @@ SDLC stage: not tied to one stage; the Anthropic SDLC treatment comes in W1 D3.
 - Standing instructions written as things to do (e.g. "update STATUS when you finish a piece of work").
 - `@path` imports only for content that must always be in context, such as coding standards.
 
+**Harness lines (W1 D4).** After the harness work, Accountable's AGENTS.md also says:
+- Read `docs/spec.md` first. Each change has `docs/changes/<branch>/` with its intent and plan; read only the current change's folder.
+- Run `npm run check` (the one check command).
+- Follow `docs/STANDARDS.md` (a pointer).
+- Follow `docs/IMPROVE.md` at Deploy, after the review fixes and before the merge.
+- IMPROVE.md adds corrections here for mistakes seen twice (on dark mode: the spec must keep up with the code).
+
 **Personal file**
 - A few short preferences that apply to every project: tooling (`uv run` / `uv add`, never `pip install`), tone, output style (concise READMEs, no emojis in code or logs).
+- Keep it **very short** (W1 D4): the more it holds, the more your agent differs from your teammates'.
 
 ## Good example
 
@@ -61,8 +69,10 @@ Not yet covered. The course writes these by hand.
 
 ## Source
 
-W1 D2 — part 3, AGENTS.md, personal CLAUDE.md and progressive disclosure.
+W1 D2 — part 3, AGENTS.md, personal CLAUDE.md and progressive disclosure. W1 D4 — harness lines: spec first, change folders, the check command, STANDARDS, IMPROVE.
 
 ## From my own use
 
-*Nothing yet.*
+*Notes from Accountable's AGENTS.md. Not course content.*
+
+- W1 D4 build: after IMPROVE.md, AGENTS.md says the owner makes every commit and push, and that a change is done only once the plan's Proof tests exist and the spec sections it touches match the code (per [plan_4/STATUS.md](../Week1/lecture_code/plan_4/STATUS.md)).

@@ -40,9 +40,9 @@ How the instructor decides on workflow, harness design, tooling, architecture, c
 **Source:** W1 D2 — Claude Code first run
 **Attribution:** Stated
 **The habit:** Switch off Claude Code's auto memory (`/memory`) and keep the agent's standing knowledge in files you write.
-**The reasoning:** Auto memory stores notes outside the project, which the instructor finds confusing and which can leak between projects. Writing the files yourself keeps full control of what the agent knows.
+**The reasoning:** Auto memory stores notes outside the project, which the instructor finds confusing and which can leak between projects. Writing the files yourself keeps full control of what the agent knows. It also keeps your agent close to your teammates' agents: they share the repo's files, so your personal AGENTS.md should stay very short, holding only personal dislikes such as emojis (W1 D4).
 **Limits:** A preference, not a safety rule; some people find auto memory useful.
-**Quote:** *"I don't want it to have leakage between different projects I work on. I want to have complete control over the memory, so I turn auto memory off."*
+**Quote:** *"I don't want it to have leakage between different projects I work on. I want to have complete control over the memory, so I turn auto memory off."* · *"I don't want too much of a difference between the way I use a coding agent and any of my teammates."* (W1 D4)
 
 ### Override the agent's defaults in the intent interview
 **Source:** W1 D3 — Plan stage, the intent interview
@@ -107,3 +107,43 @@ How the instructor decides on workflow, harness design, tooling, architecture, c
 **The reasoning:** Agents now reliably change only the files they're told to, and the planning documents belong in the repo, not in `.claude/`.
 **Limits:** The instructor's view of current practice; Anthropic's handbook still suggests plan mode.
 **Quote:** *"People don't tend to use plan mode anymore because these coding agents are very reliable when it comes to only changing files that they're instructed to change."*
+
+### Fix the harness, not just the mistake
+**Source:** W1 D4 — harness discipline, IMPROVE.md
+**Attribution:** Stated
+**The habit:** Whenever the agent gets something wrong, change the harness (AGENTS.md, REVIEW.md or a check) so that kind of mistake can't happen again, and run a post-mortem (IMPROVE.md) at Deploy on every change.
+**The reasoning:** Fixing only the mistake leaves its cause for the next change. Turning a mistake seen twice into a rule, or better a check, makes the harness better with every change. Its last step improves the recipe itself.
+**Limits:** Wait for a second sighting before adding a rule, or the harness fills with one-off rules. Recursive self-improvement is unproven: per the instructor, nobody has yet made it work properly.
+**Quote:** *"When your agent makes a mistake, don't just fix the mistake, fix the harness, so that mistakes like that will never happen again."*
+
+### Be strict with agents: enforce standards as checks
+**Source:** W1 D4 — enforced standards, `npm run check`
+**Attribution:** Stated (from experience at JPMorgan)
+**The habit:** Set strict, mechanical rules (lint, a complexity cap, a coverage floor) in checks the harness runs, and tell the agent to fix what they find without weakening any rule.
+**The reasoning:** A top-down limit on cyclomatic complexity caused uproar among engineers, who found the one-size rule beneath them. Agents have no such qualms: they rewrite laboriously and tenaciously until the rule passes, so standards too strict for people are fine for agents.
+**Limits:** One-size rules don't fit every case. Have the agent ask before it treats a rule as unsuitable, rather than loosen it quietly.
+**Quote:** *"You can be quite conservative, quite mean about how strict you are with these kinds of rules. And they won't care, they'll just follow the rules."*
+
+### Keep one living spec; put intent and plan in a folder per change
+**Source:** W1 D4 — repo as memory, reorganizing the docs
+**Attribution:** Stated
+**The habit:** Keep `spec.md` and `STATUS.md` current with every change. Give each change `docs/changes/<branch>/` for its intent and plan, and have the agent read the spec first and only the current change's folder.
+**The reasoning:** One intent, spec and plan works for one run of the SDLC, not for 50 people working for six months. The spec describes the product now; a change's intent and plan are its history, read only when debugging or asking why. The code is still the best documentation; the docs add the why and tie it together.
+**Limits:** Not a standard, the instructor's habit. A repo with several subsystems may be better off with a `docs/` folder in each component. When the spec grows too big, split it and use progressive disclosure.
+**Quote:** *"spec.md… should be a living, breathing document that we should just keep updating every time we change the system… intent.md and plan.md are a different kind of document. They belong with each change."*
+
+### Layer checks by cost; treat CI as the only guarantee
+**Source:** W1 D4 — feedback in the loop: hooks and CI
+**Attribution:** Stated
+**The habit:** Run one check command at several points: the quick version in the agent's Stop hook (blocking once) and a pre-commit hook, both without the slow end-to-end tests, and the full suite in CI on every push.
+**The reasoning:** Fast checks give the agent feedback without slowing every turn. Escape hatches stop a control trapping the agent in an infinite loop. Because local controls can be bypassed (`--no-verify`), CI is the one that always runs: the final safety net.
+**Limits:** CI reports after the push; it doesn't block it. With local merges, check the run is green before merging, or add branch protection.
+**Quote:** *"The pre-commit hook, it's possible to get round it… But the continuous integration piece will always run. No way around that. That is our final safety net."*
+
+### Use parallel agents only for independent work
+**Source:** W1 D4 — the check step (dynamic workflow) vs the dark-mode build
+**Attribution:** Demonstrated + Stated
+**The habit:** Split repo-wide, independent work (fixing lint and adding tests across many folders) across parallel agents; build a feature with one agent.
+**The reasoning:** Independent pieces parallelize well (seven fixer agents at once). A feature's parts have to agree with each other, which one agent keeps consistent.
+**Limits:** Parallel agents use more of your plan's limits, and a serial tail remains: the run still took ~50 min because final checks couldn't be split.
+**Quote:** *"Dynamic workflows works best when you have a lot of stuff to run in parallel that's relatively independent. We don't really have that here. We want it all to work together to make sure there's continuity and consistency."*

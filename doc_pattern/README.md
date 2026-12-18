@@ -13,21 +13,31 @@ How to write the documents that steer a coding agent: what each must contain, ho
 | [status_pattern.md](status_pattern.md) | STATUS.md | **Where** does it stand, how do I run it, what's next? | All stages; Maintain | W1 D3 |
 | [agents_md_pattern.md](agents_md_pattern.md) | AGENTS.md / CLAUDE.md | What does the agent **always** need, and where is the rest? | Standing context (all stages) | W1 D2 |
 | [skill_pattern.md](skill_pattern.md) | Skill (SKILL.md) | **When** should the agent load this know-how? | Standing context (all stages) | W1 D2 |
+| [standards_pattern.md](standards_pattern.md) | STANDARDS.md | **How** do I want code written here? | Standing context; checked in Deploy | W1 D4 |
+| [improve_pattern.md](improve_pattern.md) | IMPROVE.md | What went wrong, and what in the **harness** should change? | Deploy, after the review fixes | W1 D4 |
 
 Add a file when the course introduces a new document type (e.g. design docs, tests and evals) and add a row here.
 
-Intent, spec, plan and the review policy are **chain documents**: each is gated by a human. STATUS.md is a **running record**: the agent keeps it current, and the human reads it. AGENTS.md and skills are **standing context**: always available to every step, loaded fully or on demand, and not gated.
+Intent, spec, plan and the review policy are **chain documents**: each is gated by a human. STATUS.md is a **running record**: the agent keeps it current, and the human reads it. AGENTS.md, skills and STANDARDS.md are **standing context**: always available to every step, loaded fully or on demand, and not gated. IMPROVE.md is a **harness recipe**: the agent follows it at Deploy to change the standing context.
+
+**Where they live (W1 D4).** Two kinds of file, so the repo works for many changes:
+
+| Kind | Files | Lifetime |
+|---|---|---|
+| Living, central | `docs/spec.md`, `docs/STATUS.md`, `docs/STANDARDS.md`, `docs/REVIEW.md`, `docs/IMPROVE.md`, `AGENTS.md` | Updated by every change |
+| Per change | `docs/changes/<branch>/intent.md`, `plan.md`, evidence | Written for one change, then history |
 
 ## The chain
 
 ```
-Intent ──gate──▶ Spec + mockup ──gate──▶ Plan ──gate──▶ Build ──▶ Test ──gate──▶ Review ──gate──▶ Merge
- why              what, look              how + proof     code      evidence       REVIEW.md        human only
-   ▲                                                                                                  │
-   └────────────── STATUS.md: Ideas for later (Maintain) ◀────────────────────────────────────────────┘
+Intent ──gate──▶ Spec + mockup ──gate──▶ Plan ──gate──▶ Build ──▶ Test ──gate──▶ Review ──▶ Improve ──gate──▶ Merge
+ why              what, look              how + proof     code      evidence       REVIEW.md   IMPROVE.md  CI green,
+ (per change)     (living spec)           (per change)    Stop hook npm run check             fixes harness  human only
+   ▲                                                                                                             │
+   └────────────── STATUS.md: Ideas for later (Maintain) ◀───────────────────────────────────────────────────────┘
 ```
 
-Each gate is a human approval, recorded as a commit on the change's branch (W1 D3). The agent stops at each one, and only after approval does the next step start. The last gate, the merge, is passed only by the human.
+Each gate is a human approval, recorded as a commit on the change's branch (W1 D3). The agent stops at each one, and only after approval does the next step start. The last gate, the merge, is passed only by the human, after a green CI run (W1 D4).
 
 ## Rules that apply across the chain
 
@@ -44,8 +54,13 @@ Each gate is a human approval, recorded as a commit on the change's branch (W1 D
 | Expect a later document to expose gaps in an earlier one | In W1 D1, the plan surfaced "new deal created in a chosen stage", which the one-shot build had missed | W1 D1 |
 | Staging helps even when you approve unchanged | The discipline of going step by step is part of the benefit | W1 D1 |
 | The documents live in the repo, one commit per deliverable | They become shared context for agents, teammates and reviews, and the git log shows the stages | W1 D1, done in W1 D3 |
+| ⭐ One living spec; intent and plan per change in `docs/changes/<branch>/` | The spec says what the product is now; a change's intent and plan become history once merged | W1 D4 |
+| The agent reads the spec first and only the current change's folder | Progressive disclosure: older changes are read only to debug or to learn why | W1 D4 |
+| Design updates the spec "as it will be once this change is merged" | The spec's diff is the design you review | W1 D4 |
+| Documents must not contradict each other's rules | The dark-mode plan said "commit after each phase" while the build prompt said "leave the commits to me"; IMPROVE.md caught it | W1 D4 |
+| When a document or the agent gets something wrong, fix the harness too | IMPROVE.md turns a mistake seen twice into a rule or a check | W1 D4 |
 
-Reusable guide to the whole set (why each file, its skeleton, and how to scale it per project): [Week1/code_example/agentic_coding_3.md](../Week1/code_example/agentic_coding_3.md).
+Reusable guides: the document set (why each file, its skeleton, how to scale it): [agentic_coding_3.md](../Week1/code_example/agentic_coding_3.md). The harness files and the per-change layout: [agentic_coding_4.md](../Week1/code_example/agentic_coding_4.md).
 
 ## Card format for each pattern file
 

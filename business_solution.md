@@ -42,6 +42,12 @@ The problem they come from (W1 D3 intent): a small business keeps its customers 
 **Evidence so far:** W1 D3 MVP: first-run, data-command and start tests pass on Linux; first run on Windows checked and fine. Mac untried.
 **Status:** Built in the MVP; Mac check pending.
 
+### N7 — Comfortable to use all day, in the user's preferred look
+**Why the business cares:** A tool people keep open all day must suit them; some prefer a dark screen (W1 D4 intent: "some people prefer a dark screen"). Changing the look must not disturb anyone who liked it as it was.
+**Implementation:** A "Dark mode" toggle at the foot of the sidebar on every screen. Light stays the default, and the choice is remembered in this browser, applied before the page draws so a reload never flashes light. Every colour is a token in one place; charts, dialogs, pickers, search, messages and the browser's own controls follow the mode. Dark text meets the same contrast rules (4.5:1).
+**Evidence so far:** W1 D4: end-to-end tests for the toggle, reload, no flash, every screen and a contrast sweep in both modes; light mode matched pixel for pixel after every phase; screenshots of the dashboard and pipeline in both modes. `npm run check` and CI pass.
+**Status:** Built. Owner check of the dark screenshots and native pickers pending. Three light-mode contrast shortfalls predate it and are with the owner.
+
 ## Reverse index
 
 | Implementation | Needs |
@@ -54,3 +60,4 @@ The problem they come from (W1 D3 intent): a small business keeps its customers 
 | Activities with follow-up dates (MVP) | N3, N4 |
 | Dashboard: revenue, pipeline, funnel, follow-ups, recent activity (MVP) | N1, N4, N5 |
 | Local SQLite, migrations, one-command start, seed and empty (MVP) | N6 |
+| Dark mode toggle, colour tokens, contrast checks (W1 D4) | N7 |

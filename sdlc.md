@@ -6,7 +6,7 @@ How the major vendors frame the software development lifecycle for the coding-ag
 
 | Publisher | Name | Stages | Artifact per stage | Vendor tilt | First seen |
 |---|---|---|---|---|---|
-| **Anthropic** | AI-Native Software Development Lifecycle (playbook / handbook) | Plan → Design → Build → Test → Deploy → Maintain (loops back to Plan) | intent.md → spec.md + mockup → plan.md + code → test evidence → review + merge → monitoring, STATUS.md | Design stage built around Claude Design; each stage maps to an activity in Claude | W1 D1, in full W1 D3 |
+| **Anthropic** | AI-Native Software Development Lifecycle (playbook / handbook) | Plan → Design → Build → Test → Deploy → Maintain (loops back to Plan) | intent.md → spec.md + mockup → plan.md + code → test evidence → review + merge → monitoring, STATUS.md | Design stage built around Claude Design; each stage maps to an activity in Claude | W1 D1, in full W1 D3, in a harness W1 D4 |
 | **AWS** | AI-Driven Development Lifecycle (AI-DLC) v2 | *Covered later* | *Covered later* | AWS services | W1 D1 (named) |
 | **Atlassian** | AI SDLC transformation playbook | *Covered later* | *Covered later* | Heavy use of Jira and Atlassian products | W1 D1 (named) |
 | **Google** | Published position | *Covered later* | *Covered later* | — | W1 D1 (named) |
@@ -33,7 +33,7 @@ The course uses Anthropic's framework as its main reference and builds the Accou
 
 **Human role:** Accountable for every decision that needs judgment. The human doesn't have to read every line. Like a non-technical manager, they stay accountable by asking tough questions and checking evidence.
 
-**Tooling it assumes:** Claude throughout; **Claude Design** for the Design stage; plan mode for planning; hooks for deploy controls; monitoring scripts and runbooks in Maintain.
+**Tooling it assumes:** Claude throughout; **Claude Design** for the Design stage; plan mode for planning; hooks for deploy controls; monitoring scripts and runbooks in Maintain. The course's W1 D4 harness adds the hooks and CI that the Deploy stage hands off to.
 
 **Vendor pitch to discount:** Partly a pitch for Claude products. The handbook uses grand vocabulary (*proto-spec*, stages as *plays*).
 
@@ -44,7 +44,18 @@ The course uses Anthropic's framework as its main reference and builds the Accou
 - He finds the write-up heavy going and partly LLM-generated in feel (W1 D1).
 - The course runs it as one engineer (level 2) first. The team version comes later.
 
-**Source:** Anthropic website (linked in the course resources). Applied end to end to the Accountable MVP in W1 D3. The course's prompts are in [Week1/lecture_code/week1day3.md](Week1/lecture_code/week1day3.md).
+**Run inside a harness (W1 D4, course practice, not the handbook):** the second run, a dark-mode feature, kept the six stages and changed what surrounds them:
+
+| Stage | Change |
+|---|---|
+| Plan | The intent goes in a per-change folder, `docs/changes/<branch>/intent.md`; the interview is capped at three questions |
+| Design | The agent updates one living `spec.md` "as it will be once merged"; the spec's diff is the design |
+| Build | The plan sits in the change folder; an agent `Stop` hook runs the quick checks every turn; a pre-commit hook on every commit |
+| Test | `npm run check`: format, lint, complexity, types, secrets, tests with a coverage floor |
+| Deploy | After the review: `IMPROVE.md`, a post-mortem that fixes the harness; then a push and a green CI run before the human merges |
+| Maintain | Unchanged |
+
+**Source:** Anthropic website (linked in the course resources). Applied end to end to the Accountable MVP in W1 D3, and to a feature inside a harness in W1 D4. The course's prompts are in [Week1/lecture_code/week1day3.md](Week1/lecture_code/week1day3.md) and [week1day4.md](Week1/lecture_code/week1day4.md).
 
 ## AWS — AI-DLC v2
 

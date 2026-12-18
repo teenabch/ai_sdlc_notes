@@ -77,6 +77,9 @@ OpenCode: `/connect` picks a model provider.
 | `~/.claude/CLAUDE.md`, `~/.claude/settings.json` | User | Personal instructions and settings |
 | `~/.claude.json` | Account | Login, trusted folders, personal MCP servers |
 | `~/.codex/AGENTS.md` | User (Codex) | Personal instructions |
+| `.claude/settings.json` → `hooks` | Project (commit) | Agent hooks: `Stop` (run `check:quick` at the end of a turn), `PreToolUse` (block `.env` edits) (W1 D4) |
+| `lefthook.yml` | Project (commit) | Git pre-commit hook: format staged files, lint, types, gitleaks (W1 D4) |
+| `.github/workflows/ci.yml` | Project (commit) | GitHub Actions CI: one `check` job on every push (W1 D4) |
 
 **Permission rules** (project `settings.json`):
 ```json
@@ -243,6 +246,104 @@ Here's what I noticed using the app: [your notes]. Add these to docs/STATUS.md u
 Share today's documents in a pull request to community_contributions, following course/for_agents/AGENT_GIT_GUIDE.md.
 ```
 
+## Harness engineering (W1 D4)
+
+Why each step works: [Day4_summary.md](Day4_summary.md). How to write STANDARDS.md and IMPROVE.md: [doc_pattern/](../doc_pattern/README.md).
+
+**Setup**
+
+| Action | Command |
+|---|---|
+| Start the harness branch | `git checkout main` · `git checkout -b harness` |
+| Start from the instructor's Day 3, keeping yours | `git branch my-version` · `git checkout --no-track -B main origin/week1day3-end` · `git checkout -b harness` |
+| Install gitleaks (Mac) | `brew install gitleaks` |
+| Install gitleaks (Windows) | `winget install -e --id Gitleaks.Gitleaks` |
+
+**Accountable check commands**
+
+| Command | Does |
+|---|---|
+| `npm run check` | Prettier, ESLint, ruff format, ruff check, complexity ≤ 15, tsc, ty, gitleaks, `npm test` with ≥ 80% coverage. Fails if any step fails |
+| `npm run check:quick` | The same without the end-to-end tests (the agent's Stop hook) |
+| `npm run format` | Fix the formatting |
+
+**Git for hooks, CI and the make-it-fail test**
+
+| Action | Command |
+|---|---|
+| Push the branch to your fork (triggers CI) | `git push fork harness` (the instructor: `git push origin …`) |
+| Skip the pre-commit hook (to test CI only) | `git commit --no-verify -m "Fake key"` |
+| Throwaway branch | `git checkout -b make-it-fail` |
+| Delete an unmerged local branch | `git branch -D make-it-fail` |
+| Delete the branch on your fork | `git push fork --delete make-it-fail` |
+| Fake key line (top of `frontend/src/main.tsx`) | `// const apiKey = "<32 random letters and digits>";` |
+
+**Claude Code**
+
+| Command | Does |
+|---|---|
+| `/resume` | Reopen an earlier conversation, with its history and context |
+| `/remote-control` | Drive this session from the Claude phone app |
+| "Use a dynamic workflow to …" | Start of a prompt: Claude Code splits the work across several agents (uses more of your limits) |
+
+**Part 1 prompts, in order**
+
+Repo as memory:
+```text
+Please reorganize the docs, ready for future changes. Move docs/intent.md and docs/plan.md into docs/changes/mvp/. Rewrite docs/spec.md so it describes the whole product as it stands today, bringing in the problem statement from the intent and removing anything that makes the intent the authority. Update AGENTS.md: spec.md is the first thing to read, each change has a folder docs/changes/<branch name>/ with its intent.md and plan.md, and only the current change's folder gets read. Add a line to docs/REVIEW.md to flag code that spec.md doesn't describe. Don't change any code.
+```
+Standards (after writing `docs/STANDARDS.md` yourself):
+```text
+Point to docs/STANDARDS.md from AGENTS.md, and add a line to docs/REVIEW.md to check changes against it. Don't change docs/STANDARDS.md.
+```
+Checks:
+```text
+Add npm run check, which runs all of these and fails if any of them fails:
+- Prettier and ESLint for the frontend, using the recommended TypeScript, React Hooks and accessibility rules
+- ruff format and ruff check for the backend
+- A maximum cyclomatic complexity of 15 per function, using ESLint's complexity rule and ruff's C901 rule
+- tsc for the frontend and ty for the backend
+- gitleaks across the repo, allowing the git-ignored .env
+- npm test, with unit test coverage of at least 80%
+Add npm run check:quick, which runs the same checks without the end-to-end tests. Add npm run format to fix the formatting. Fix what the checks find, without weakening any rule. If a rule doesn't suit this project, ask me first. Add npm run check to AGENTS.md, run it and show me the output.
+```
+Hooks:
+```text
+Add three hooks:
+- A lefthook pre-commit hook that formats the staged files, then runs lint, types and gitleaks. Skip the tests, so that it stays quick.
+- A hook for this coding agent that runs npm run check:quick when you finish a turn and sends any failure back to you to fix. It should block once and then let you stop, so it can't loop forever.
+- A hook for this coding agent that blocks any edit to .env.
+Test each one and tell me how you tested it. If this coding agent doesn't support one of these hooks, tell me.
+```
+CI (enable workflows in your fork's Actions tab first):
+```text
+Add .github/workflows/ci.yml with one job named check that runs on every push to any branch. It installs gitleaks and runs it across the repo first, so a leaked secret fails the run straight away. Then it installs Node and uv, and runs npm run check with the Google Chrome already on GitHub's runner. If it fails, upload the Playwright report. Add no secrets. astral-sh/setup-uv has no major version tags like v10, so use the full version number of its latest release, and let it install the latest uv.
+```
+Improve (the file's text is in [Day4_summary.md §6](Day4_summary.md#6-commands--prompts)):
+```text
+Create docs/IMPROVE.md with exactly this text, and add a line to AGENTS.md to follow it at Deploy, after the review fixes and before the merge. [IMPROVE.md text]
+```
+
+**Harness commit messages, in order:** `Harness: reorganize the docs` · `Harness: coding standards` · `Harness: npm run check` · `Harness: hooks` · `Harness: CI` · `Harness: improve`
+
+## A feature through the six stages, in a harness (W1 D4)
+
+The Day 3 prompts, with paths moved into the change folder. Branch: `git checkout -b dark-mode`.
+
+| Stage | Session | Prompt |
+|---|---|---|
+| Plan | `/clear` | Create `docs/changes/dark-mode/intent.md` with the text below. Then read it with `docs/spec.md` and ask me about anything unclear, at most three questions. Update the intent with my answers. |
+| Design | same | Read `docs/changes/dark-mode/intent.md` and update `docs/spec.md` so it describes the product with dark mode, as it will be once this change is merged. Use the brand skill. List any concerns at the top of your reply. |
+| Build: plan | same | Read `docs/changes/dark-mode/intent.md` and `docs/spec.md` and write `docs/changes/dark-mode/plan.md` with four sections: Files that change, Order of work, Risks and Proof. Order the work in phases. Proof lists the unit and end-to-end tests. Don't write any code yet. |
+| Build | `/clear` | Implement `docs/changes/dark-mode/plan.md`, following its order of work. Write the tests in its Proof section and run them as you go. Leave the commits to me. |
+| Test | `/clear` | Run npm run check and fix failures until it passes. Then take the screenshots in the intent's success criteria with Playwright, and show me the output and the screenshots. |
+| Deploy: review | `/clear` | Review this branch against main with docs/REVIEW.md. Report only, skip style. |
+| Deploy: improve | same | Follow docs/IMPROVE.md for this change. Leave the commits to me. |
+| Deploy: CI fix | any | The CI run failed with this error: [paste the error]. Find the root cause, fix it and run npm run check. Leave the commits to me. |
+| Maintain | any | Here's what I noticed using the app: [your notes]. Add these to docs/STATUS.md under Ideas for later, one line each. |
+
+**Commit messages:** `Plan: intent.md agreed` · `Design: spec.md` · `Build: plan.md` · `Build: dark mode` · `Test: checks and screenshots` · `Deploy: review fixes` · `Deploy: harness improved` · `Deploy: CI fix` · `Maintain: ideas for later`. Then `git push fork dark-mode`, wait for green, and `git checkout main` · `git merge dark-mode` · `git branch -d dark-mode`.
+
 ## Mis-heard transcript terms
 
 | Transcript | Likely meaning |
@@ -253,3 +354,6 @@ Share today's documents in a pull request to community_contributions, following 
 | "Silent Calls section" | The spec's *Calls made where the intent was silent* |
 | "Accountable with a CRM" | The `crm/` package inside the backend's `accountable` package |
 | "course folder under instructions" | `course/instructions/week1day3.md` in the course repo |
+| "week three, day four end" | `week1day4-end` |
+| "minus C, minus minus ID" | `winget install -e --id` |
+| "Hashimoto" | Mitchell Hashimoto, an early writer on harness engineering |

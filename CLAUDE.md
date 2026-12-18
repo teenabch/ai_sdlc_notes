@@ -56,6 +56,8 @@ Refine this table as the course introduces tools.
 | **Dev environment** | VS Code, git (branch per change, fork + PR), Node, uv |
 | **Accountable stack** | React + Vite + TypeScript, FastAPI (Python 3.12), SQLite via SQLAlchemy Core; later Supabase, Render |
 | **Testing** | Vitest, pytest, Playwright Test, behind one `npm test` |
+| **Quality gates** | Prettier, ESLint, Ruff, tsc, ty, gitleaks, coverage floor, behind one `npm run check` |
+| **Hooks & CI** | Claude Code hooks (`Stop`, `PreToolUse`), lefthook (git pre-commit), GitHub Actions |
 | **Model choice** | artificialanalysis.ai |
 | **Prototyping** | claude.ai artifacts |
 | **Work tracking** | Jira / Atlassian |

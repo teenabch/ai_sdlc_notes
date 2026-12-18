@@ -25,6 +25,12 @@
 | **Artificial Analysis** | Model comparison site (intelligence, speed, cost) | Choosing a model | W1 D2 |
 | **OpenAI API, AWS Bedrock, OpenRouter** | Inference APIs (OpenRouter routes to other providers) | Examples of the "software" layer | W1 D2 |
 | **Jira** | Atlassian work tracker | Level-4 example: a ticket assigned to an agent, which raises a PR | W1 D1 (named) |
+| **Claude Code hooks** | Scripts Claude Code runs on events (`Stop`, `PreToolUse`) | Run the quick check before the agent ends a turn; block `.env` edits | W1 D4 |
+| **Formatters and linters** (Prettier, ESLint, Ruff) | Code style and likely-bug checks | `npm run check`; complexity capped at 15 | W1 D4 |
+| **Type checkers** (tsc, ty) | Static type checks for TypeScript and Python | `npm run check` | W1 D4 |
+| **gitleaks** | Secret scanner for code and git history | Pre-commit and CI; the make-it-fail test | W1 D4 |
+| **lefthook** | Git hooks manager (`lefthook.yml`) | The pre-commit hook | W1 D4 |
+| **GitHub Actions** | GitHub's CI service | One `check` job on every push; the final safety net | W1 D4 |
 
 ---
 
@@ -90,6 +96,11 @@
 - `/compact` between related steps (spec → mockups), `/clear` before the build and before each review.
 - A usage limit can stop a long build. Wait for the reset and carry on in the same session.
 
+**Harness features (W1 D4)**
+- **Hooks** in `.claude/settings.json`: see [Claude Code hooks](#claude-code-hooks).
+- `/resume` reopens an earlier conversation with its context. `/remote-control` lets you drive the session from the Claude phone app.
+- **Dynamic workflows:** start a prompt with "Use a dynamic workflow to" and Claude Code splits the work across several agents it organizes itself. Good for independent work (repo-wide lint and test fixes: seven fixer agents in parallel); not for a feature that must be consistent. Uses more of your plan's limits.
+
 **Gotchas**
 - A repo `CLAUDE.md` hides `AGENTS.md`. Keep only one, or make CLAUDE.md contain `@AGENTS.md`.
 - At the "new MCP server" prompt, Enter selects *Continue without*.
@@ -142,7 +153,7 @@
 ## Test runners (Accountable)
 
 **What they are:** **Playwright Test** (`@playwright/test`, end-to-end tests in a real Chrome; it starts the app itself), **Vitest** (frontend unit tests) and **pytest** (backend unit tests, run with uv).
-**For:** The Test stage. One root command, `npm test`, runs every layer and fails if any test fails. It's recorded in AGENTS.md so the agent always uses it.
+**For:** The Test stage. One root command, `npm test`, runs every layer and fails if any test fails. It's recorded in AGENTS.md so the agent always uses it. From W1 D4 it runs inside `npm run check` with an 80% unit coverage floor; `check:quick` leaves out Playwright.
 **Gotchas**
 - The tests must use their own database. The plan's top risk was tests wiping real data.
 - Parallel end-to-end workers can take the CPU to 100%. The instructor's 657 tests took 1 min 17 s after a speed-up, and 4 min before it.
@@ -159,3 +170,62 @@
 
 **What it is:** Anthropic's design product, which the AI-Native SDLC handbook uses for the Design stage.
 **In the course:** Not used, so that the course works with any coding agent. Mockups are made by the coding agent as HTML instead.
+
+## Claude Code hooks
+
+**What it is:** Scripts Claude Code runs automatically when an event happens, configured under `hooks` in `.claude/settings.json` (project scope, so the team shares them). Other coding agents have similar features; the course prompt asks the agent to say if it doesn't support one.
+**For:** Putting checks *into* the agent's loop, so they always run rather than when asked (W1 D4).
+
+| Event | Accountable's use |
+|---|---|
+| `Stop` (agent about to end its turn) | Run `npm run check:quick`; on failure, block the stop and send the output back to the agent. Blocks **once**, then lets it stop |
+| `PreToolUse` (before a tool call), matched on Edit, Write, NotebookEdit, Bash, PowerShell | A script blocks any call that would edit `.env` |
+
+**Gotchas**
+- A hook that blocks every time can loop forever on a failure the agent can't fix; build in an escape hatch.
+- After the one block, the agent may stop with checks still failing. CI is the net.
+- "Hook" also means a git hook (below). Same word, different tool.
+- You can ask the agent to write them; the docs explain the format if you write one yourself.
+
+## Formatters, linters and type checkers
+
+**What they are:**
+
+| Tool | Side | Job |
+|---|---|---|
+| **Prettier** | Frontend | Formats JS/TS to one style |
+| **ESLint** | Frontend | Lints: recommended TypeScript, React Hooks and accessibility rules; `complexity` rule |
+| **Ruff** (Astral, makers of uv) | Backend | `ruff format` (Black-like formatter) and `ruff check` (linter; rule C901 for complexity) |
+| **tsc** | Frontend | TypeScript compiler, type checks |
+| **ty** (Astral) | Backend | New, fast Python type checker; in beta at the time of the course |
+
+**For:** The enforced-standards part of the harness. All of them run inside `npm run check`, alongside the tests with an 80% coverage floor and a cyclomatic complexity limit of 15 per function. All are highly configurable; the course uses the defaults.
+**Gotchas**
+- Agents fix violations tenaciously, but the easy way to pass is to weaken a rule. Tell them not to, and ask first.
+- Version clashes can force separate installs: on your build, typescript-eslint needed TypeScript 6 while `tsc` was TypeScript 7, so ESLint has its own package.
+
+## gitleaks
+
+**What it is:** A scanner that looks for secrets (API keys, tokens) in files and git history. It flags strings matching known key formats, or generic keys with high entropy (randomness).
+**Install:** `brew install gitleaks` (Mac) · `winget install -e --id Gitleaks.Gitleaks` (Windows).
+**For:** The security practice: runs in the pre-commit hook and first in CI, allowing the git-ignored `.env`.
+**Gotchas**
+- A fake key with too little randomness isn't flagged; the instructor's scored entropy 3.65 and was caught.
+- Pre-commit can be skipped with `--no-verify`; CI is what makes it unavoidable.
+- The same approach works for any project-specific control, such as "no personal data in code".
+
+## lefthook
+
+**What it is:** A git hooks manager configured in `lefthook.yml`. `npm install` sets it up through the `prepare` script.
+**For:** The pre-commit hook: format the staged files and re-stage them, then lint, types and gitleaks. No tests, so it takes seconds.
+**Gotcha:** `git commit --no-verify` (or `LEFTHOOK=0`) skips it.
+
+## GitHub Actions
+
+**What it is:** GitHub's CI service. Workflows are YAML files in `.github/workflows/`.
+**For:** `ci.yml`: one `check` job on every push to any branch. gitleaks first, then Node and uv, then `npm run check` with the runner's Google Chrome; upload the Playwright report on failure; no secrets. Watch runs in the repo's **Actions** tab.
+**Gotchas**
+- Workflows may be disabled on a fork until you enable them in the Actions tab.
+- The push succeeds whatever CI says. CI reports afterwards; with local merges, check it's green before you merge.
+- GitHub runs Linux: it can fail on something your machine doesn't show.
+- A private repo ran the end-to-end tests on one worker (~15 min). `astral-sh/setup-uv` has no major-version tags, so pin a full version.
